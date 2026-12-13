@@ -263,15 +263,35 @@ INSTRUCTION_PATTERNS = [
 ]
 
 
+# 본문에 노출되면 안 되는 자료 파일. 근거 URL 표와 참고문헌 절은 예외다
+# (그곳은 출처를 밝히는 것이 목적이므로 링크와 도구명이 들어간다).
+# \b를 쓰면 안 된다. "....json의"처럼 한글이 바로 뒤에 오면 양쪽 모두
+# 단어 문자라 경계가 성립하지 않아 매치되지 않는다.
+DATA_FILE_RE = re.compile(r"[A-Za-z0-9_]+\.(?:json|csv|smi|npy|pkl|sdf)(?![A-Za-z0-9])")
+
+
 def lint_instructions(md_path):
-    """본문에 남은 지시문을 찾아 목록으로 돌려준다."""
+    """본문에 남은 지시문과 파일명을 찾아 목록으로 돌려준다."""
     hits = []
+    in_references = False
     with open(md_path, encoding="utf-8") as fh:
         for i, line in enumerate(fh, 1):
+            if line.lstrip().startswith("#") and "참고문헌" in line:
+                in_references = True
+            elif line.lstrip().startswith("# "):
+                in_references = False
+
             for pat in INSTRUCTION_PATTERNS:
                 if pat in line:
                     hits.append((i, pat, line.strip()[:110]))
                     break
+            else:
+                if in_references or "http" in line:
+                    continue
+                m = DATA_FILE_RE.search(line)
+                if m:
+                    hits.append((i, m.group(0) + " (파일명 노출)",
+                                 line.strip()[:110]))
     return hits
 
 
@@ -280,12 +300,15 @@ if __name__ == "__main__":
         raise SystemExit("사용: python md_to_docx.py report/report.md report/report.docx")
     problems = lint_instructions(sys.argv[1])
     if problems and "--skip-lint" not in sys.argv:
-        print("변환을 중단했습니다. 본문에 작성 지시문이 남아 있습니다.\n")
+        print("변환을 중단했습니다. 본문에 보고서에 들어가면 안 되는 문장이 있습니다.\n")
         for ln, pat, text in problems:
             print(f"  {sys.argv[1]}:{ln}  [{pat}]")
             print(f"    {text}")
-        print(f"\n{len(problems)}곳입니다. 해당 문장을 지우고 다시 실행하십시오.")
-        print("이 문장들은 독자에게 줄 정보가 아니라 작성자에게 주는 지시입니다.")
+        print(f"\n{len(problems)}곳입니다. 아래대로 고치고 다시 실행하십시오.")
+        print("  지시문   - 독자에게 줄 정보가 아니라 작성자에게 주는 지시다. 문장을 지운다.")
+        print("  파일명   - 수치만 본문에 남기고 파일명은 뺀다.")
+        print("             예: 'metrics.csv에서 인용한 0.913' -> '0.913'")
+        print("             근거 URL 표와 참고문헌 절은 검사하지 않는다.")
         sys.exit(1)
 
     convert(sys.argv[1], sys.argv[2])
