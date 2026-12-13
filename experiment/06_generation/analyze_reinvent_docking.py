@@ -123,6 +123,7 @@ def main():
     print("\n" + verdict)
 
     json.dump({"groups": groups, "verdict": verdict, "tests": stats,
+               "caution": ("p > 0.05는 유의한 차이를 확인하지 못했다는 뜻이며 동등성 입증이 아니다. 최종 후보 n=10으로 검정력이 낮다."),
                "note": ("CNN affinity는 높을수록 좋다. 분자마다 num_modes=3 포즈 중 "
                         "최고 포즈 1개만 사용했다. 수용체·autobox·exhaustiveness·"
                         "seed를 1차 도킹과 동일하게 두었다.")},
@@ -137,6 +138,11 @@ def judge(rv, final_vals, chembl):
 
     표본 크기가 100 대 10으로 크게 다르고 분포가 정규라는 보장이 없으므로
     Mann-Whitney U를 쓴다. 평균이 조금 높다는 이유로 "개선됐다"고 쓰지 않는다.
+
+    p > 0.05를 "두 집단이 동등하다"로 읽지 않는다. 유의한 차이를 확인하지
+    못했다는 뜻일 뿐이며, 동등성은 별도의 동등성 검정(TOST 등)으로만 주장할 수
+    있다. 특히 최종 후보는 n=10이라 검정력이 낮아 실제 차이가 있어도 잡아내지
+    못할 수 있다. 따라서 "차이가 관찰되지 않았다"까지만 쓴다.
     """
     from scipy.stats import mannwhitneyu
 
@@ -166,16 +172,18 @@ def judge(rv, final_vals, chembl):
     }
 
     verdict = (
-        f"최종 후보 10개와 비교하면 평균 차이는 {stats['vs_final_candidates']['mean_diff']:+.3f}에 "
-        f"그치고 Mann-Whitney U 검정에서 p = {p_final:.3f}로 유의하지 않다. "
-        f"평균만 보면 두 집단은 사실상 동등하다. "
-        f"다만 분포의 위쪽이 다르다. 생성물 최고값은 {stats['rv_max']}로 "
-        f"최종 후보 최고값 {stats['final_max']}를 넘고, "
-        f"최종 후보 최고값을 웃도는 생성물이 {stats['n_above_final_max']}개 나왔다. "
+        f"최종 후보 10개와 비교하면 평균 차이는 {stats['vs_final_candidates']['mean_diff']:+.3f}이고 "
+        f"Mann-Whitney U 검정에서 p = {p_final:.3f}로, 두 집단의 CNN affinity에서 "
+        f"통계적으로 유의한 차이는 관찰되지 않았다. "
+        f"이것은 두 집단이 동등하다는 뜻이 아니다. 최종 후보가 n={len(fv)}로 작아 "
+        f"검정력이 낮고, 동등성은 별도의 동등성 검정으로만 주장할 수 있다. "
+        f"한편 분포의 위쪽은 다르다. 생성물 최고값 {stats['rv_max']}는 "
+        f"최종 후보 최고값 {stats['final_max']}를 넘었고, 이를 상회한 생성물이 "
+        f"{stats['n_above_final_max']}개였다. "
         f"선별 이전 ChEMBL 전체와 비교하면 평균이 {stats['vs_chembl_all']['mean_diff']:+.3f} 높고 "
-        f"p = {p_all:.1e}로 유의하다. "
-        f"정리하면, 생성은 선별을 통과한 수준의 물질을 다시 만들어내되 "
-        f"평균을 끌어올리지는 못했고, 상위 꼬리에서만 기존 최고치를 넘어섰다."
+        f"p = {p_all:.1e}로 유의한 차이가 있다. "
+        f"정리하면, 생성물이 기존 최종 후보보다 전반적으로 낫다고 말할 근거는 없으나, "
+        f"일부 생성물은 기존 최종 후보의 최고 예측값을 상회하였다."
     )
     return verdict, stats
 
@@ -201,7 +209,7 @@ def make_figure(rv, final_vals, chembl, groups):
                label=f"최종 후보 10 평균 {final_vals.mean():.2f}")
     ax.set_xlabel("CNN affinity (높을수록 좋음)"); ax.set_ylabel("밀도")
     ax.set_title("결합 친화도 분포", fontsize=11)
-    ax.legend(fontsize=7.5); ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(fontsize=10.5); ax.spines[["top", "right"]].set_visible(False)
 
     # (2) 상자 그림
     ax = axes[1]

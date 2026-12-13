@@ -160,7 +160,7 @@ def make_figure(y_true, y_pred, pearson, spearman):
     ax.set_ylabel("DeepPurpose 예측")
     ax.set_title(f"상관 없음  (Pearson r = {pearson:.3f}, Spearman = {spearman:.3f})",
                  fontsize=11)
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=10)
     ax.spines[["top", "right"]].set_visible(False)
 
     ax = axes[1]
@@ -170,7 +170,7 @@ def make_figure(y_true, y_pred, pearson, spearman):
     ax.set_ylabel("밀도")
     ax.axvspan(15, max(y_pred.max(), 23), color="#B4553A", alpha=0.10)
     ax.set_title("예측 분포가 실측과 어긋나고 pKd 15 초과까지 나온다", fontsize=11)
-    ax.legend(fontsize=8)
+    ax.legend(fontsize=10)
     ax.spines[["top", "right"]].set_visible(False)
 
     fig.suptitle("DeepPurpose MPNN_CNN_DAVIS 전이 실패 — 채택하지 않음",

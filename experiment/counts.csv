@@ -4,7 +4,7 @@ Lipinski Ro5 + PAINS 통과,47049,sequential
 ChemBERTa 활성 예측 상위,1000,sequential
 ADMET 평가 상위,300,sequential
 최종 후보 (전 기준 통과 + Tanimoto < 0.7),10,sequential
-Bemis-Murcko 골격별 대표 (≤3/group),22725,parallel
 용해도 logS ≥ -4,90,parallel
 pIC50 회귀 ≥ 6.0,266,parallel
 GNINA 도킹 CNN > 5.0,298,parallel
+"Bemis-Murcko 골격별 대표 (≤3/group, 47,049 대상, 후속 미반영)",22725,aux

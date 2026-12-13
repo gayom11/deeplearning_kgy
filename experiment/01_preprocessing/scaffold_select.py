@@ -121,7 +121,7 @@ def main():
     top_scaf = scaf_sizes.nlargest(10)
     axes[2].barh(range(len(top_scaf)), top_scaf.values, color="#ff7f0e")
     axes[2].set_yticks(range(len(top_scaf)))
-    axes[2].set_yticklabels([s[:30]+"..." if len(s)>30 else s for s in top_scaf.index], fontsize=7)
+    axes[2].set_yticklabels([s[:30]+"..." if len(s)>30 else s for s in top_scaf.index], fontsize=10)
     axes[2].set_xlabel("Compound Count")
     axes[2].set_title("Top 10 Scaffolds by Size")
     axes[2].invert_yaxis()

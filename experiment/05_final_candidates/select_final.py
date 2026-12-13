@@ -8,7 +8,7 @@ Step 5: 최종 후보 선정 — 개별 기준 통과 방식
 1. ChemBERTa 활성 확률 >= 0.8 (BRAF 활성 예측)
 2. ADMET 주요 항목 통과 (HIA >= 0.5, AMES <= 0.5)
 3. 용해도 logS >= -4
-4. GNN pIC50 >= 6.0 (IC50 <= 1μM)
+4. 예측 pIC50 >= 6.0 (IC50 <= 1μM) — Morgan FP + GradientBoosting 회귀
 5. GNINA CNN affinity 상위 (도킹 성공)
 6. Tanimoto < 0.7 (기존 BRAF 약물과 구조 차별성)
 """
@@ -77,7 +77,7 @@ def main():
     # === 1. 데이터 로드 ===
     # 용해도
     sol = pd.read_csv(os.path.join(EXPERIMENT, "04_admet", "solubility_scored.csv"))
-    # GNN pIC50
+    # 회귀 예측 pIC50
     act = pd.read_csv(os.path.join(EXPERIMENT, "04_admet", "activity_scored.csv"))
     # GNINA 도킹
     docked_path = os.path.join(DOCKING_DIR, "docked.sdf")
@@ -174,7 +174,7 @@ def main():
     ax.axhline(6.0, color="blue", linestyle="--", alpha=0.5)
     ax.set_xlabel("ChemBERTa Active Prob")
     ax.set_ylabel("Predicted pIC50")
-    ax.set_title("Activity: ChemBERTa vs GNN")
+    ax.set_title("Activity: ChemBERTa Prob vs Regression pIC50")
     ax.legend()
 
     # logS vs CNN

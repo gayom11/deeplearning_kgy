@@ -180,7 +180,7 @@ def make_comparison_figure(rein, sel):
         ax.hist(a, bins=bins, alpha=0.55, label=f"REINVENT (n={len(a)})", color="#2F6F8F", density=True)
         ax.set_title(title, fontsize=11)
         ax.set_ylabel("밀도" if ax is axes[0] else "")
-        ax.legend(fontsize=8)
+        ax.legend(fontsize=10)
         ax.spines[["top", "right"]].set_visible(False)
 
     fig.suptitle("생성 방법 비교: SELFIES 무작위 돌연변이 vs REINVENT Mol2Mol", fontsize=12)

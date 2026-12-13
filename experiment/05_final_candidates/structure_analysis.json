@@ -1,0 +1,107 @@
+{
+ "top_n": 3,
+ "candidates": [
+  {
+   "murcko_scaffold": "O=C(N1CCOCC1)N1Cc2c(-c3noc(C4CC4)n3)ncn2-c2ccccc21",
+   "ring_count": 6,
+   "aromatic_rings": 3,
+   "hbd": 0,
+   "hba": 6,
+   "tpsa": 89.5,
+   "rotatable_bonds": 2,
+   "fraction_csp3": 0.4,
+   "functional_groups": {
+    "아미드": 2,
+    "방향족 질소": 4,
+    "할로젠": 1,
+    "에터": 1
+   },
+   "is_salt": false,
+   "n_fragments": 1,
+   "molecule_chembl_id": "CHEMBL290036",
+   "smiles": "O=C(N1CCOCC1)N1Cc2c(-c3noc(C4CC4)n3)ncn2-c2ccc(F)cc21",
+   "CNNaffinity": 7.505,
+   "pred_pIC50": 7.33,
+   "pred_logS": -3.974,
+   "MW": 410.4,
+   "logP": 2.71,
+   "tanimoto_to_approved": {
+    "Vemurafenib": 0.113,
+    "Dabrafenib": 0.094,
+    "Encorafenib": 0.122
+   },
+   "max_tanimoto_to_approved": 0.122,
+   "shares_scaffold_with_approved": []
+  },
+  {
+   "murcko_scaffold": "O=c1nc2n(-c3ccccc3)c3ccccc3nc-2c(=O)[nH]1",
+   "ring_count": 4,
+   "aromatic_rings": 2,
+   "hbd": 1,
+   "hba": 4,
+   "tpsa": 80.6,
+   "rotatable_bonds": 1,
+   "fraction_csp3": 0.0,
+   "functional_groups": {
+    "방향족 질소": 4,
+    "할로젠": 5
+   },
+   "is_salt": false,
+   "n_fragments": 1,
+   "molecule_chembl_id": "CHEMBL290422",
+   "smiles": "O=c1nc2n(-c3c(F)c(F)c(F)c(F)c3F)c3ccccc3nc-2c(=O)[nH]1",
+   "CNNaffinity": 7.398,
+   "pred_pIC50": 6.688,
+   "pred_logS": -3.976,
+   "MW": 380.2,
+   "logP": 2.27,
+   "tanimoto_to_approved": {
+    "Vemurafenib": 0.102,
+    "Dabrafenib": 0.131,
+    "Encorafenib": 0.127
+   },
+   "max_tanimoto_to_approved": 0.131,
+   "shares_scaffold_with_approved": []
+  },
+  {
+   "murcko_scaffold": "c1ccc(-c2ccnc3ccnn23)cc1",
+   "ring_count": 3,
+   "aromatic_rings": 3,
+   "hbd": 2,
+   "hba": 6,
+   "tpsa": 110.8,
+   "rotatable_bonds": 8,
+   "fraction_csp3": 0.348,
+   "functional_groups": {
+    "방향족 질소": 3,
+    "할로젠": 1,
+    "하이드록실": 2
+   },
+   "is_salt": true,
+   "n_fragments": 2,
+   "molecule_chembl_id": "CHEMBL280720",
+   "smiles": "Cc1cc2nc(C(C)C)c(/C=C/[C@@H](O)C[C@@H](O)CC(=O)[O-])c(-c3ccc(F)cc3)n2n1.[Na+]",
+   "CNNaffinity": 7.359,
+   "pred_pIC50": 6.398,
+   "pred_logS": -1.903,
+   "MW": 449.5,
+   "logP": -0.76,
+   "tanimoto_to_approved": {
+    "Vemurafenib": 0.146,
+    "Dabrafenib": 0.094,
+    "Encorafenib": 0.146
+   },
+   "max_tanimoto_to_approved": 0.146,
+   "shares_scaffold_with_approved": []
+  }
+ ],
+ "shared_scaffold": null,
+ "reference_drugs": {
+  "Vemurafenib": "CCCS(=O)(=O)Nc1ccc(F)c(C(=O)c2c[nH]c3ncc(-c4ccc(Cl)cc4)cc23)c1F",
+  "Dabrafenib": "CC(C)(C)c1nc(-c2cccc(NS(=O)(=O)c3c(F)cccc3F)c2F)c(-c2ccnc(N)n2)s1",
+  "Encorafenib": "COC(=O)NC(C)c1nc2cc(-c3cnc(NC(C)C)nc3)c(F)cc2[nH]1"
+ },
+ "hbond_note": "HBD/HBA는 분자 구조에서 센 수소결합 공여체·수용체의 개수이며, 단백질과 실제로 수소결합을 형성한다는 뜻이 아니다. 포즈별 상호작용을 분석하지 않았으므로 '형성한다'가 아니라 '가능성이 있다'까지만 서술한다.",
+ "salt_note": "조각이 2개 이상인 후보는 이온성 염 형태다. 예측 logS가 높게 나오는 직접적 원인이므로, 용해도 우위를 설명할 때 염 형태를 함께 밝힌다.",
+ "novelty_note": "승인약과의 Tanimoto는 Morgan r=2, 2048bit 기준이다. 최종 후보는 선정 단계에서 기존 약물과 Tanimoto < 0.7을 요구했다."
+}

@@ -1,12 +1,15 @@
 """
-Step 2-C: 타겟 활성 예측 (Target Activity Prediction) — GNN
+Step 2-C: 타겟 활성 예측 (Target Activity Prediction) — pIC50 회귀
 
-BRAF IC50 데이터로 GNN(Chemprop MPNN)을 학습하고, 후보의 pIC50를 예측한다.
+BRAF IC50 데이터로 pIC50 회귀 모델을 학습하고, 후보의 pIC50를 예측한다.
+모델은 Morgan fingerprint(2048bit) + GradientBoostingRegressor다.
+그래프 신경망(GNN)이 아니므로 제목·캡션에 GNN이라고 쓰지 않는다.
 - 입력: 후보 분자의 SMILES → 분자 그래프
 - 출력: 예측 pIC50 (= -log10(IC50/1e9) = pChEMBL value)
 - 해석: pIC50 값이 클수록 타겟(BRAF)에 대한 활성이 높다
 
-참고: 교수 가이드 — "GNN을 사용하여 분자 구조를 분석"
+교수 가이드는 "GNN을 사용하여 분자 구조를 분석"을 권하나, Chemprop MPNN은
+CPU 학습 시간이 과도해 지문 기반 회귀로 대체했다. 대체 사실을 숨기지 않는다.
 """
 import os
 import numpy as np
@@ -32,9 +35,9 @@ def main():
     print(f"BRAF training data: {len(df_train)} compounds")
     print(f"pChEMBL range: {df_train['pchembl_value'].min():.2f} - {df_train['pchembl_value'].max():.2f}")
 
-    # === 2. 분자 기술자 추출 (GNN 대신 Morgan FP + RF로 근사) ===
-    # Chemprop MPNN은 학습에 오래 걸리므로,
-    # Morgan FP 2048bit + GradientBoosting으로 pIC50 회귀를 수행한다.
+    # === 2. 분자 기술자 추출 ===
+    # Chemprop MPNN은 CPU 학습 시간이 길어, Morgan FP 2048bit +
+    # GradientBoosting 회귀로 대체한다. 이것은 GNN이 아니다.
     # 이는 그래프 기반 분자 표현을 사용하는 것과 유사한 접근.
     from rdkit import Chem
     from rdkit.Chem import AllChem
@@ -139,10 +142,10 @@ def main():
         axes[2].axhline(6.0, color="red", linestyle="--", alpha=0.6)
         axes[2].set_xlabel("ChemBERTa Active Prob")
         axes[2].set_ylabel("Predicted pIC50")
-        axes[2].set_title("ChemBERTa vs GNN Activity")
+        axes[2].set_title("ChemBERTa Prob vs Regression pIC50")
 
     plt.tight_layout()
-    fig_path = os.path.join(FIGURES_DIR, "fig_gnn_activity.png")
+    fig_path = os.path.join(FIGURES_DIR, "fig_activity_regression.png")
     plt.savefig(fig_path, dpi=150, bbox_inches="tight")
     plt.close()
     print(f"Figure: {fig_path}")

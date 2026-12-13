@@ -198,12 +198,12 @@ def make_figure(rv_row, sf_row, rv_dist, sf_dist, seed_sa):
     ax.bar(x - 0.2, rv_v, 0.4, label="REINVENT", color=RV)
     ax.bar(x + 0.2, sf_v, 0.4, label="SELFIES", color=SF)
     for xi, (a, b) in enumerate(zip(rv_v, sf_v)):
-        ax.text(xi - 0.2, a + 0.02, f"{a:.2f}", ha="center", fontsize=8)
-        ax.text(xi + 0.2, b + 0.02, f"{b:.2f}", ha="center", fontsize=8)
+        ax.text(xi - 0.2, a + 0.02, f"{a:.2f}", ha="center", fontsize=10)
+        ax.text(xi + 0.2, b + 0.02, f"{b:.2f}", ha="center", fontsize=10)
     ax.set_xticks(x); ax.set_xticklabels(labels)
     ax.set_ylim(0, 1.15); ax.set_ylabel("비율")
     ax.set_title("유효성·고유성·신규성", fontsize=11)
-    ax.legend(fontsize=8); ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(fontsize=10); ax.spines[["top", "right"]].set_visible(False)
 
     # (2) 시드와의 Tanimoto 분포
     ax = axes[1]
@@ -213,7 +213,7 @@ def make_figure(rv_row, sf_row, rv_dist, sf_dist, seed_sa):
             label=f"SELFIES (중앙값 {sf_row['tanimoto_median']})", color=SF)
     ax.set_xlabel("시드와의 Tanimoto 유사도"); ax.set_ylabel("밀도")
     ax.set_title("출발 구조에서 얼마나 멀어졌나", fontsize=11)
-    ax.legend(fontsize=8); ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(fontsize=10); ax.spines[["top", "right"]].set_visible(False)
 
     # (3) 합성 접근성
     ax = axes[2]
@@ -225,7 +225,7 @@ def make_figure(rv_row, sf_row, rv_dist, sf_dist, seed_sa):
                label=f"출발 시드 평균 {seed_sa.mean():.2f}")
     ax.set_xlabel("SA score (낮을수록 합성 쉬움)"); ax.set_ylabel("밀도")
     ax.set_title("합성 접근성", fontsize=11)
-    ax.legend(fontsize=8); ax.spines[["top", "right"]].set_visible(False)
+    ax.legend(fontsize=10); ax.spines[["top", "right"]].set_visible(False)
 
     fig.suptitle("생성 모델 표준 지표 비교 — 동일 시드·동일 필터 조건",
                  fontsize=12, fontweight="bold")

@@ -7,8 +7,14 @@
   - parallel   : ADMET 상위 300개에 '동시에' 적용한 독립 판정 기준
                  (용해도 / pIC50 / 도킹). 서로 포함관계가 아니므로
                  순차 funnel에 섞어 그리면 수가 늘었다 줄었다 하는 것처럼 보인다.
-  Bemis-Murcko 골격 선별(22,725)도 ChemBERTa 입력으로 쓰이지 않은
-  '병렬 다양성 분석'이므로 parallel로 분류한다.
+                 분모가 모두 300이어야 한다.
+  - aux        : 수행했으나 후속 단계에 반영하지 않은 보조 분석.
+                 Bemis-Murcko 골격 선별(22,725)이 여기 해당한다. 대상이
+                 ADMET 상위 300개가 아니라 Lipinski 통과 47,049개이고,
+                 ChemBERTa는 골격 선별 결과가 아니라 47,049개 전체를 입력으로
+                 받았다. 최종 후보 10개 중 골격 대표에 든 것은 3개뿐이다.
+                 parallel에 넣으면 '300개 중 22,725개 통과'라는 불가능한 표가
+                 되므로 반드시 분리한다.
 
 입력: experiment/audit.csv, experiment/05_final_candidates/all_ranked.csv
 출력: experiment/counts.csv, experiment/figures/fig10_pipeline_funnel.png
@@ -38,17 +44,21 @@ def build_counts():
         ("최종 후보 (전 기준 통과 + Tanimoto < 0.7)", len(final)),
     ]
 
-    par = [
-        ("Bemis-Murcko 골격별 대표 (≤3/group)", int(audit["step1b_scaffold"].sum())),
-    ]
+    par = []
     for label, col in [("용해도 logS ≥ -4", "pass_solubility"),
                        ("pIC50 회귀 ≥ 6.0", "pass_pIC50"),
                        ("GNINA 도킹 CNN > 5.0", "pass_docking")]:
         if col in ranked.columns:
             par.append((label, int(ranked[col].sum())))
 
+    aux = [
+        ("Bemis-Murcko 골격별 대표 (≤3/group, 47,049 대상, 후속 미반영)",
+         int(audit["step1b_scaffold"].sum())),
+    ]
+
     rows = [{"stage": s, "n": n, "type": "sequential"} for s, n in seq]
     rows += [{"stage": s, "n": n, "type": "parallel"} for s, n in par]
+    rows += [{"stage": s, "n": n, "type": "aux"} for s, n in aux]
     df = pd.DataFrame(rows)
     df.to_csv(os.path.join(BASE, "counts.csv"), index=False, encoding="utf-8-sig")
     print("counts.csv 갱신:")
@@ -82,12 +92,12 @@ def plot_funnel(df):
         else:
             ax.text(0.5 + w / 2 + 0.02, -i, f"{row['n']:,}", ha="left", va="center",
                     color=colors[i % len(colors)], fontsize=13, fontweight="bold")
-        ax.text(1.03, -i, row["stage"], ha="left", va="center", fontsize=9.5)
+        ax.text(1.03, -i, row["stage"], ha="left", va="center", fontsize=11.5)
         if i > 0:
             ax.annotate("", xy=(0.5, -i + 0.36), xytext=(0.5, -i + 0.64),
                         arrowprops=dict(arrowstyle="-|>", color="#999", lw=1.2))
             ax.text(0.47, -i + 0.5, f"-{seq.loc[i-1,'n'] - row['n']:,}",
-                    ha="right", va="center", fontsize=8, color="#777")
+                    ha="right", va="center", fontsize=10, color="#777")
 
     ax.set_xlim(-0.05, 2.0)
     ax.set_ylim(-len(seq) + 0.4, 0.75)
@@ -107,7 +117,7 @@ def plot_funnel(df):
     ax2.barh(range(len(labels)), values, color=bar_colors, edgecolor="white", height=0.55)
     ax2.axvline(n_in, color="#e74c3c", linestyle="--", lw=1.3)
     ax2.text(n_in, len(labels) - 0.35, f" 입력 {n_in}", color="#e74c3c",
-             fontsize=9, va="bottom")
+             fontsize=11, va="bottom")
     for i, v in enumerate(values):
         ax2.text(v + n_in * 0.02, i, f"{v:,}", va="center", fontsize=11, fontweight="bold")
     ax2.set_yticks(range(len(labels)))
@@ -123,10 +133,10 @@ def plot_funnel(df):
     if len(scaf):
         note += (f"\nBemis-Murcko 골격별 대표 {int(scaf['n'].iloc[0]):,}개는 "
                  "ChemBERTa 입력으로 사용하지 않은 별도 다양성 분석이다.")
-    fig.text(0.60, 0.015, note, fontsize=8.5, color="#666", va="top")
+    fig.text(0.60, 0.015, note, fontsize=10.5, color="#666", va="top")
 
     fig.text(0.28, 0.015, "Source: experiment/counts.csv", ha="center",
-             fontsize=8, style="italic", color="#888")
+             fontsize=10, style="italic", color="#888")
     out = os.path.join(FIGURES_DIR, "fig10_pipeline_funnel.png")
     plt.savefig(out, dpi=150, bbox_inches="tight")
     plt.close()

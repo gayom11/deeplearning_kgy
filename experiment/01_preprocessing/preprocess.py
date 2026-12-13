@@ -160,7 +160,7 @@ def plot_preprocessing_summary(df_train, df_screen):
                     color="#ff7f0e", label=f"Screening ({len(df_screen)})")
         ax.set_xlabel(label)
         ax.set_ylabel("Count")
-        ax.legend(fontsize=8)
+        ax.legend(fontsize=10)
 
     plt.tight_layout()
     out = os.path.join(FIGURES_DIR, "fig01_preprocessing.png")

@@ -75,7 +75,7 @@ def plot_chemical_space(df, seeds, out_path):
     axes[0].set_xlabel("MW")
     axes[0].set_ylabel("logP")
     axes[0].set_title("Chemical Space")
-    axes[0].legend(fontsize=9)
+    axes[0].legend(fontsize=11)
 
     axes[1].hist(df["max_sim_to_candidates"], bins=30, color="#ff7f0e",
                  edgecolor="white", alpha=0.9)

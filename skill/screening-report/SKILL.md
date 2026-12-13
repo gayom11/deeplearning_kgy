@@ -2,7 +2,62 @@
 name: screening-report
 description: BRAF V600E 타겟 피부 흑색종 virtual screening 보고서 작성. experiment의 실측 파일을 읽고 후보 흐름과 근거를 재현한다.
 ---
-저장소 루트 기준으로 작업한다. 먼저 experiment/counts.csv, metrics.csv, audit.csv를 직접 읽고 단계별 수, 모델 성능 지표, 최종 후보 수 및 최종 후보 ID를 출력한다. counts.csv는 `type` 열로 단계를 구분한다. `sequential`은 앞 단계의 출력이 다음 단계의 입력이 되는 순차 축소 단계이고, `parallel`은 ADMET 상위 300개에 동시에 적용한 독립 판정 기준이다. **parallel 행은 순차 funnel로 서술하지 않는다** (서로 포함관계가 아니라 수가 늘었다 줄었다 하는 것처럼 보인다). audit.csv의 status=FINAL_CANDIDATE 수와 counts.csv의 `type=sequential` 마지막 행이 일치하는지 확인한다. 없거나 불일치하면 보고서를 생성하지 말고 파일명을 반환한다.
+## 과학적 표현 규칙 (감점 사유였던 것들)
+
+| 쓰지 말 것 | 쓸 것 | 이유 |
+|---|---|---|
+| `피부 흑색종 환자 약 50%에서 BRAF V600E 발견` | `피부 흑색종의 약 50%에서 BRAF 변이가 보고되며, 그중 대부분이 V600E다` | BRAF 전체 변이 빈도와 V600E 빈도는 다르다. 출처를 밝히고, 확인한 수치가 없으면 단정하지 않는다 |
+| `ChemBERTa 학습` / `ChemBERTa 분류 모델` | `ChemBERTa 임베딩 기반 RandomForest 학습` | ChemBERTa는 동결해 임베딩만 뽑았고 미세조정하지 않았다 |
+| `CNN > 5.0` | `CNNaffinity > 5.0` | CNN은 모델 종류, CNNaffinity가 지표명 |
+| `Validity 100%` (성과처럼) | `유효성 검사와 중복 제거를 거친 뒤의 값이므로 1.000이 되는 것이 당연하다` | 전처리 이후 지표임을 밝히지 않으면 성과로 읽힌다 |
+| `높은 ROC-AUC 0.913` | `무작위 5-fold 교차검증 ROC-AUC 0.913. 다만 scaffold split을 적용하지 않아 유사 골격이 학습·검증에 함께 들어갔을 수 있어 실제 일반화 성능은 이보다 낮을 수 있다` | 한계를 함께 적지 않으면 과대평가 |
+| `Novelty 0.971` (절대적 신규성처럼) | `탐색 라이브러리 47,049개 + BRAF 학습셋 5,194개 + 출발 시드 10개를 기준 집합으로 했을 때의 신규성 0.971` | 참조 집합을 밝혀야 의미가 생긴다 |
+| `수소결합을 형성한다` | `수소결합 공여체 N개, 수용체 N개로 상호작용 가능성이 있다` | 포즈별 상호작용을 분석하지 않았다 |
+
+## 참고문헌 (마지막 절, 필수)
+
+본문 뒤에 `## 참고문헌` 절을 두고 아래를 정리한다. 번호를 매긴 목록으로 쓴다.
+
+| 구분 | 적을 것 |
+|---|---|
+| 데이터 | ChEMBL 37 (BRAF 타겟 CHEMBL5145), RCSB PDB 3OG7, Open Targets Platform |
+| 모델 | ChemBERTa (DeepChem), ADMET-AI, Chemprop, GNINA, REINVENT 4.9.34, RDKit |
+| 지표 | Bemis-Murcko scaffold, SA score (Ertl & Schuffenhauer), Lipinski Ro5 |
+
+각 항목에 접근 URL과 조회일(2026-12-13)을 적는다. 논문 제목을 지어내지 않는다.
+확실하지 않은 서지사항은 URL과 도구명까지만 적는다.
+
+## 지침 문장을 보고서에 옮기지 않는다 (가장 많이 나온 실수)
+
+이 문서는 **너에게 주는 작업 지시**다. 보고서 본문이 아니다.
+지시문을 그대로 옮겨 적으면 연구 보고서가 아니라 프롬프트를 읽는 것처럼 보인다.
+
+실제로 보고서에 새어 나갔던 문장들이다. 이런 문장은 한 개도 쓰지 않는다.
+
+| 새어 나간 문장 | 왜 안 되나 |
+|---|---|
+| `한계도 함께 쓴다:` | 지시의 꼬리표. 내용만 쓴다 |
+| `parallel 행은 순차 funnel로 서술하지 않는다.` | 작성 규칙 |
+| `"REINVENT는 GPU가 필요해 쓰지 못했다"고 쓰지 않는다.` | 작성 규칙 |
+| `generative_metrics.json에서 읽는다.` | 자료 출처 지시 |
+| `verdict와 tests를 근거로 쓴다.` | 자료 출처 지시 |
+| `SMILES 열은 넣지 않고 구조는 fig08로 보인다.` | 표 구성 규칙 |
+| `...을 쓴다 / 적는다 / 밝힌다 / 언급하지 않는다 / 빠뜨리지 않는다` | 모두 너에게 하는 말 |
+
+판별법: 그 문장을 지우면 독자가 아쉬운가? 아니면 네가 할 일이 사라지는가?
+후자면 지시문이니 보고서에 넣지 않는다.
+
+파일명도 본문에 적지 않는다. `counts.csv에서 읽은` 같은 표현 대신 수치를 바로 쓴다.
+예외는 근거 URL 표와 부록처럼 출처를 밝히는 것이 목적인 곳이다.
+
+올바른 예:
+- 나쁨: `한계도 함께 쓴다: 3OG7은 표면 잔기 16곳이 치환되어 있다.`
+- 좋음: `다만 3OG7은 결정화를 위해 표면 잔기 16곳이 치환된 구성이다.`
+
+저장소 루트 기준으로 작업한다. 먼저 experiment/counts.csv, metrics.csv, audit.csv를 직접 읽고 단계별 수, 모델 성능 지표, 최종 후보 수 및 최종 후보 ID를 출력한다. counts.csv는 `type` 열로 단계를 구분한다. `sequential`은 앞 단계의 출력이 다음 단계의 입력이 되는 순차 축소 단계이고, `parallel`은 ADMET 상위 300개에 동시에 적용한 독립 판정 기준이며 모두 300 이하다.
+`aux`는 수행했으나 후속 단계에 반영하지 않은 보조 분석이다. Bemis-Murcko 골격 선별이
+여기 해당하며, 대상이 300개가 아니라 Lipinski 통과 47,049개다. **aux 행을 parallel 표에
+섞지 않는다.** 섞으면 '300개 중 22,725개 통과'라는 불가능한 표가 된다. ※ parallel 행을 순차 funnel처럼 이어서 서술하면 수가 늘었다 줄었다 하는 것처럼 보인다. 두 표를 따로 둔다. audit.csv의 status=FINAL_CANDIDATE 수와 counts.csv의 `type=sequential` 마지막 행이 일치하는지 확인한다. 없거나 불일치하면 보고서를 생성하지 말고 파일명을 반환한다.
 
 최종 보고서 요청이면 아래 순서로 experiment 안의 실제 파일만 근거로 작성한다. 파일이 없으면 해당 섹션에서 중단한다.
 
@@ -88,6 +143,7 @@ BRAF(P15056) X-ray 구조는 111건이며, 아래 기준을 순서대로 적용�
 | experiment/00_data_collection/structure_selection.csv | BRAF X-ray 구조 111건과 선별 기준 통과 여부 |
 | experiment/00_data_collection/selection_summary.json | 1~2절에 인용할 확정 수치 |
 | experiment/02_model_training/deeppurpose_failure.json | 미채택 모델의 실패 수치 (4절) |
+| experiment/05_final_candidates/structure_analysis.json | 상위 3개 구조 분석 (6절) |
 | experiment/06_generation/generative_metrics.json | 생성 표준 지표 (5.9절) |
 | experiment/06_generation/reinvent_docking_comparison.json | 생성물 재도킹 비교와 검정 (5.10절) |
 | experiment/counts.csv | 단계별 후보 수 (stage, n, type). type=sequential / parallel 구분 |
@@ -110,7 +166,7 @@ BRAF(P15056) X-ray 구조는 111건이며, 아래 기준을 순서대로 적용�
 | 5 | experiment/02_model_training/chemberta_screen.py | screening_top_hits.csv, fig02, fig03 |
 | 6 | experiment/04_admet/admet_screen.py | admet_top_hits.csv, fig04~fig06 |
 | 7 | experiment/02_model_training/solubility_predict.py | solubility_scored.csv, fig_solubility |
-| 8 | experiment/02_model_training/gnn_activity_predict.py | activity_scored.csv, fig_gnn_activity |
+| 8 | experiment/02_model_training/activity_regression.py | activity_scored.csv, fig_activity_regression |
 | 9 | experiment/03_docking/prepare_docking.py → run_gnina.sh | docked.sdf |
 | 10 | experiment/03_docking/plot_docking_results.py | fig07 |
 | 11 | experiment/05_final_candidates/select_final.py | final_candidates.csv, fig08, fig09 |
@@ -165,7 +221,8 @@ experiment/05_final_candidates/select_final.py 참조.
 6. REINVENT Mol2Mol이 염(salt) 형태 SMILES의 `.` 토큰을 지원하지 않아 중단 → RDKit `LargestFragmentChooser`로 시드 2개(CHEMBL280720, CHEMBL33334)를 탈염 후 해결.
 7. `randomize_smiles = true` 경고 → 이 prior는 randomized SMILES로 학습되지 않아 false로 변경.
 
-GPU 없이 REINVENT를 실행했다. README의 "if no GPU is installed in your computer the code will run on the CPU automatically"에 따라 CPU로 동작하며, 1,127개 생성에 6.2분이 걸렸다. "REINVENT는 GPU가 필요해 쓰지 못했다"고 쓰지 않는다.
+REINVENT는 GPU 없이 CPU로 실행했고 1,127개 생성에 6.2분이 걸렸다. README에 "if no GPU is installed in your computer the code will run on the CPU automatically"라고 적혀 있다.
+※ 따라서 GPU가 없어 REINVENT를 쓰지 못했다는 서술은 사실과 다르다. 그렇게 쓰지 않는다.
 
 ## 보고서 구조 (최대 15쪽, 본문 11pt 고정, 한국어, 학술 문체)
 제목: "딥러닝 기반 BRAF V600E 타겟 흑색종 신약 후보 물질 Virtual Screening"
@@ -173,12 +230,52 @@ GPU 없이 REINVENT를 실행했다. README의 "if no GPU is installed in your c
 1. 서론 (0.5쪽): 질병·타겟 근거 URL 표, 하위유형으로 좁힌 이유, 기존 BRAF 억제제 표.
 2. 타겟 단백질 (0.5쪽): 구조 선별 기준 표(111건 → 3OG7), 승인약 공결정 2건 비교, 표면 변이 한계.
 3. 파이프라인 (1쪽): counts.csv의 sequential 표와 parallel 표를 각각 작성. fig10 삽입.
+   aux 행(골격 선별)은 별도 문단으로 짧게 적는다. 다음 사실을 빠뜨리지 않는다.
+   Lipinski 통과 47,049개를 대상으로 Bemis-Murcko 골격별 대표 22,725개를 뽑았으나,
+   ChemBERTa는 골격 선별 결과가 아니라 47,049개 전체를 입력으로 받았고
+   최종 선정 기준에도 골격 조건은 들어가지 않았다. 최종 후보 10개 중 골격 대표에
+   포함된 것은 3개다. 구조 다양성은 Tanimoto < 0.7 기준이 대신 맡았다.
+   이 분석을 파이프라인의 한 단계인 것처럼 쓰지 않는다.
 4. 모델 선정 (1쪽): 모델 9종 표(REINVENT 포함, DeepPurpose는 미채택으로 표기). CPU+Docker 제약. 실패 기록. fig_deeppurpose_failure.png 삽입.
 5. 실험 결과 (5쪽): 그림 중심, 각 절 5줄 이내. 5.9 생성 지표, 5.10 생성물 재도킹.
-6. 최종 후보 (1.5쪽): final_candidates.csv에서 직접 읽은 ID·예측값을 **하나의 표**로 만든다.
-   ID당 항목을 줄줄이 나열하지 않는다(분량이 늘고 읽기 어렵다). SMILES 열은 넣지 않고
-   구조는 fig08로 보인다. 종합 점수·가중치를 쓰지 않았으므로 가중치를 언급하지 않는다.
+6. 최종 후보 (2쪽): final_candidates.csv에서 직접 읽은 ID·예측값을 **하나의 표**로 만든다.
+   ※ 열이 많으면 ChEMBL ID와 소수점이 줄바꿈되어 읽을 수 없다. 아래 6열만 쓴다.
+   `ChEMBL ID | CNNaffinity | 예측 pIC50 | 예측 logS | admet_score | MW`
+   logP, Vina, 기존 약물 유사도는 표에서 빼고 필요하면 본문 한 줄로 언급한다.
+   ※ 소수점은 세 자리까지만 쓴다. MW는 정수로 반올림한다.
+   표 뒤에 상위 3개의 구조 분석을 둔다 (과제 필수 요구사항).
+   ※ 자료: structure_analysis.json. fig16_structure_comparison.png을 삽입한다.
+   다음을 포함한다. 골격(상위 3개는 서로 다른 Murcko 골격), 주요 작용기,
+   수소결합 공여체·수용체 수, 승인약 3종과의 Tanimoto(모두 0.15 미만), 용해도 차이의 원인.
+   ※ CHEMBL280720은 조각이 2개인 이온성 염이며, 예측 logS -1.903이 다른 둘(-3.97)보다
+   높은 직접적 원인이다. 염 형태를 밝히지 않고 용해도가 우수하다고만 쓰지 않는다.
+   ※ 수소결합은 '형성한다'가 아니라 '가능성이 있다'까지만 쓴다.
+   ※ ID당 항목을 줄줄이 나열하면 분량이 늘고 읽기 어렵다. 표 하나로 묶는다.
+   ※ SMILES 열은 표에 넣지 않는다. 구조는 fig08이 보여 준다.
+   ※ 종합 점수·가중치를 쓰지 않았으므로 가중치를 언급하지 않는다.
 7. 결론 (0.5쪽): 한계(실험 검증 부재). 예측은 실험 증명이 아님.
+
+   결론에 생성 전략의 득실을 한 문단으로 적는다. 결과를 나열만 하지 말고
+   왜 그렇게 나왔는지까지 쓴다. 근거 수치는 아래와 같다.
+
+   | 집단 | DILI 평균 | 시드와의 Tanimoto |
+   |---|---|---|
+   | 최종 후보 10 (생성 시드) | 0.974 | — |
+   | REINVENT 생성물 | 0.956 | 0.715 |
+   | SELFIES 생성물 | 0.494 | 0.172 |
+   | ADMET 평가 상위 300 | 0.769 | — |
+
+   REINVENT는 장 흡수(HIA 0.930 대 0.761)와 변이원성(AMES 0.298 대 0.537)에서
+   SELFIES보다 나았으나 간독성(DILI 0.956 대 0.494)은 크게 나빴다.
+   원인은 유사도 기반 생성이다. 시드인 최종 후보 10개의 DILI 평균이 이미 0.974로
+   높았고, REINVENT 생성물은 시드와 Tanimoto 0.715로 가까워 그 부담을 그대로
+   물려받았다. 반면 SELFIES는 Tanimoto 0.172로 멀리 떠나 시드의 간독성에서
+   자유로웠지만, 대신 SA score가 2.96에서 4.47로 나빠져 합성 난이도를 치렀다.
+
+   ※ 즉 시드를 닮으면 좋은 성질과 나쁜 성질을 함께 물려받는다. 이것이 이번
+   비교의 핵심이며, 생성 모델을 쓸 때 시드 선정이 왜 중요한지를 보여 준다.
+   ※ "REINVENT가 더 좋다" 또는 "SELFIES가 더 좋다"처럼 한쪽을 고르지 않는다.
+   두 방법은 서로 다른 대가를 치른다.
 
 ### 작성 모델 표기 (과제 요구사항, 빠뜨리면 감점)
 제목 바로 아래에 보고서를 작성한 모델명을 한 줄로 적는다.
@@ -188,7 +285,7 @@ GPU 없이 REINVENT를 실행했다. README의 "if no GPU is installed in your c
 추측하거나 다른 모델 이름을 적지 않는다. 모델명을 확신할 수 없으면
 보고서를 생성하지 말고 "작성 모델을 확인할 수 없음"이라고 보고한다.
 
-### 삽입할 그림 (아래 19장만. 이 목록에 없는 파일은 넣지 않는다)
+### 삽입할 그림 (아래 20장만. 이 목록에 없는 파일은 넣지 않는다)
 
 | 절 | 파일 | width |
 |---|---|---|
@@ -198,13 +295,14 @@ GPU 없이 REINVENT를 실행했다. README의 "if no GPU is installed in your c
 | 5.2 | fig02_chemberta_training.png | 14 |
 | 5.3 | fig03_screening_results.png | 14 |
 | 5.4 | fig04_admet_heatmap.png, fig05_admet_radar.png, fig06_admet_distributions.png | 14, 16.6, 14 |
-| 5.5 | fig_solubility.png, fig_gnn_activity.png | 13 |
+| 5.5 | fig_solubility.png, fig_activity_regression.png | 13 |
 | 5.6 | fig07_docking_results.png | 14 |
 | 5.7 | fig11_generated_molecules.png, fig12_novel_generated.png | 14, 13 |
 | 5.8 | fig13_reinvent_vs_selfies.png | 16.6 |
 | 5.9 | fig14_generative_metrics.png | 16.6 |
 | 5.10 | fig15_reinvent_docking.png | 16.6 |
 | 6 | fig08_candidate_structures.png, fig09_scatter_analysis.png | 16.6, 14 |
+| 6 | fig16_structure_comparison.png | 16.6 |
 
 figures 폴더의 19장이 보고서에 쓰는 전부다. 폴더에 있는 파일 수를 세어
 삽입 수로 보고하지 말고, 위 표에 배정된 그림만 넣는다. fig05는 ADMET 평가 단계 상위 5개 화합물이며
@@ -213,17 +311,22 @@ figures 폴더의 19장이 보고서에 쓰는 전부다. 폴더에 있는 파�
 5.7은 SELFIES, 5.8은 REINVENT와 두 방법 비교로 나눈다. 비교는 metrics.csv의
 gen_cmp_* 와 gen_admet_pass_* 값을 표로 만든다.
 
-5.9는 생성 모델 표준 지표다. generative_metrics.json에서 Validity, Uniqueness,
-Novelty, Tanimoto, SA score를 읽어 두 방법을 한 표로 비교한다.
+5.9는 생성 모델 표준 지표다.
+※ 자료: generative_metrics.json의 Validity, Uniqueness, Novelty, Tanimoto, SA score.
+두 방법을 한 표로 비교한다.
 Validity와 Uniqueness가 양쪽 모두 1.000인 것은 성과가 아니라 당연한 결과다.
 REINVENT는 유효한 SMILES만 출력하고, SELFIES는 디코딩이 유효성을 보장하며,
 두 경로 모두 중복 제거를 이미 거쳤다. 이 점을 밝히고, 변별력이 있는 지표는
 Novelty, Tanimoto, SA score 세 가지임을 쓴다.
 
 5.10은 연구 질문 "ChEMBL에서 찾은 물질보다 REINVENT 생성 물질의 예측 성능이
-개선되었는가?"에 답하는 절이다. reinvent_docking_comparison.json의 verdict와
-tests를 근거로 쓴다. 평균 차이가 작고 p가 0.05를 넘으면 "개선됐다"고 쓰지 않는다.
-평균은 동등하되 상위 꼬리에서만 기존 최고치를 넘었다는 점을 구분해 서술한다.
+개선되었는가?"에 답하는 절이다.
+※ 자료: reinvent_docking_comparison.json의 verdict와 tests. ※ 평균 차이가 작고 p가 0.05를 넘으면 "개선됐다"고 쓰지 않는다.
+※ p > 0.05를 "두 집단이 동등하다"로 바꿔 쓰지 않는다. 유의한 차이를 확인하지
+못했다는 뜻일 뿐이고, 동등성은 별도의 동등성 검정으로만 주장할 수 있다.
+최종 후보는 n=10이라 검정력이 낮다는 점도 함께 적는다.
+권장 표현: "두 집단의 CNN affinity에서 통계적으로 유의한 차이는 관찰되지 않았으나,
+일부 REINVENT 생성물은 기존 최종 후보물질의 최고 예측값을 상회하였다."
 
 ## 저장소에 들어 있는 것과 들어 있지 않은 것
 
@@ -275,6 +378,11 @@ rm -f report/final.docx
 ```
 python skill/screening-report/scripts/md_to_docx.py report/report.md report/final.docx
 ```
+
+### 표 만들 때
+- 한 표의 열은 6개를 넘기지 않는다. 넘으면 셀 안에서 줄바꿈이 일어나 읽기 어렵다.
+- 숫자는 소수점 세 자리까지. 의미 없는 자리수를 늘리지 않는다.
+- 머리글은 짧게 쓴다. `기존 약물 최대 유사도` 대신 `약물 유사도`.
 
 ### SMILES 표기 주의
 SMILES에는 `[nH]`, `[Na+]`, `[C@@H]`, `[O-]` 처럼 대괄호가 들어간다. 대괄호를 빠뜨리면 다른 화합물이 된다.
