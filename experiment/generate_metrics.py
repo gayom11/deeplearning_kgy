@@ -6,6 +6,7 @@
 
 출력: experiment/metrics.csv  (key, value, note)
 """
+import json
 import os
 import numpy as np
 import pandas as pd
@@ -157,6 +158,58 @@ def reinvent_metrics(rows, _unused):
                          f"{label} 생성 분자 ADMET 기준 통과율 (%)"))
 
 
+def generative_standard_metrics(rows):
+    """생성 모델 표준 지표(Validity/Uniqueness/Novelty/Tanimoto/SA)와
+    생성물 재도킹 비교를 metrics.csv에 합친다.
+
+    보고서는 json을 직접 읽지만, metrics.csv가 모든 지표의 단일 출처라는
+    원칙을 지키려면 여기에도 들어와 있어야 한다. 파일이 없으면 조용히 건너뛴다
+    (해당 단계를 아직 돌리지 않은 경우).
+    """
+    gm = os.path.join(BASE, "06_generation", "generative_metrics.json")
+    if os.path.exists(gm):
+        d = json.load(open(gm, encoding="utf-8"))
+        short = {"REINVENT Mol2Mol": "reinvent", "SELFIES 무작위 변이": "selfies"}
+        for m in d["methods"]:
+            k = short.get(m["method"], m["method"])
+            rows.append((f"genstd_validity_{k}", m["validity"],
+                         f"{m['method']} Validity (유효 SMILES 비율)"))
+            rows.append((f"genstd_uniqueness_{k}", m["uniqueness"],
+                         f"{m['method']} Uniqueness (유효 분자 중 중복 아님)"))
+            rows.append((f"genstd_novelty_{k}", m["novelty"],
+                         f"{m['method']} Novelty (라이브러리+학습셋+시드에 없음)"))
+            rows.append((f"genstd_tanimoto_mean_{k}", m["tanimoto_mean"],
+                         f"{m['method']} 시드 대비 Tanimoto 평균"))
+            rows.append((f"genstd_sa_mean_{k}", m["sa_mean"],
+                         f"{m['method']} SA score 평균 (낮을수록 합성 쉬움)"))
+        rows.append(("genstd_sa_mean_seed", d["seed_sa_mean"],
+                     "출발 시드 10개의 SA score 평균 (비교 기준)"))
+
+    dk = os.path.join(BASE, "06_generation", "reinvent_docking_comparison.json")
+    if os.path.exists(dk):
+        d = json.load(open(dk, encoding="utf-8"))
+        tag = {"REINVENT 생성물 상위 100": "reinvent100",
+               "최종 후보 10 (ChEMBL)": "final10",
+               "ChEMBL 도킹 전체": "chembl_all"}
+        for g in d["groups"]:
+            k = tag.get(g["label"], g["label"])
+            rows.append((f"rvdock_cnn_mean_{k}", g["mean"],
+                         f"{g['label']} CNN affinity 평균"))
+            rows.append((f"rvdock_cnn_max_{k}", g["max"],
+                         f"{g['label']} CNN affinity 최고"))
+        t = d["tests"]
+        rows.append(("rvdock_p_vs_final10", t["vs_final_candidates"]["p_value"],
+                     "생성물 vs 최종 후보 10 Mann-Whitney U p값 (>0.05면 동등)"))
+        rows.append(("rvdock_meandiff_vs_final10", t["vs_final_candidates"]["mean_diff"],
+                     "생성물 vs 최종 후보 10 평균 차이"))
+        rows.append(("rvdock_p_vs_chembl_all", t["vs_chembl_all"]["p_value"],
+                     "생성물 vs ChEMBL 전체 Mann-Whitney U p값"))
+        rows.append(("rvdock_meandiff_vs_chembl_all", t["vs_chembl_all"]["mean_diff"],
+                     "생성물 vs ChEMBL 전체 평균 차이"))
+        rows.append(("rvdock_n_above_final_max", t["n_above_final_max"],
+                     f"최종 후보 최고값 {t['final_max']}를 넘는 생성물 수"))
+
+
 def main():
     rows = []
     print("Computing metrics...")
@@ -165,6 +218,7 @@ def main():
     admet_metrics(rows)
     docking_metrics(rows)
     generation_metrics(rows)
+    generative_standard_metrics(rows)
 
     df = pd.DataFrame(rows, columns=["key", "value", "note"])
     # 정수는 정수로, 실수는 불필요한 0 없이 기록 (보고서에 그대로 인용되는 값)

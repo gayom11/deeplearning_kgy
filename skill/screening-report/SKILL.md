@@ -206,7 +206,8 @@ GPU 없이 REINVENT를 실행했다. README의 "if no GPU is installed in your c
 | 5.10 | fig15_reinvent_docking.png | 16.6 |
 | 6 | fig08_candidate_structures.png, fig09_scatter_analysis.png | 16.6, 14 |
 
-fig_scaffold_highlight.png는 쓰지 않는다. fig05는 ADMET 평가 단계 상위 5개 화합물이며
+figures 폴더의 19장이 보고서에 쓰는 전부다. 폴더에 있는 파일 수를 세어
+삽입 수로 보고하지 말고, 위 표에 배정된 그림만 넣는다. fig05는 ADMET 평가 단계 상위 5개 화합물이며
 최종 후보 10개가 아니므로, 캡션에 그 점을 밝힌다.
 
 5.7은 SELFIES, 5.8은 REINVENT와 두 방법 비교로 나눈다. 비교는 metrics.csv의
@@ -223,6 +224,20 @@ Novelty, Tanimoto, SA score 세 가지임을 쓴다.
 개선되었는가?"에 답하는 절이다. reinvent_docking_comparison.json의 verdict와
 tests를 근거로 쓴다. 평균 차이가 작고 p가 0.05를 넘으면 "개선됐다"고 쓰지 않는다.
 평균은 동등하되 상위 꼬리에서만 기존 최고치를 넘었다는 점을 구분해 서술한다.
+
+## 저장소에 들어 있는 것과 들어 있지 않은 것
+
+보고서 작성에 필요한 파일은 모두 저장소에 있다. 위 '읽어야 할 파일'과 그림 19장은
+클론한 상태에서 바로 읽을 수 있으므로, 이 지침만으로 보고서를 재현할 수 있다.
+
+반면 파이프라인을 처음부터 다시 돌리는 데 필요한 중간 산출물은 용량 때문에 제외했다.
+screening_library.csv(5만 건), braf_training_data.csv, ChemBERTa 임베딩(.npy)과
+모델 파일(.pkl), REINVENT prior(약 195MB)가 여기 해당한다.
+전체 재계산이 필요하면 아래 재현 절차 표를 0번부터 순서대로 실행한다.
+REINVENT prior는 Zenodo의 REINVENT4 priors에서 내려받아
+experiment/06_generation/reinvent/priors/ 에 둔다.
+
+보고서에 "모든 중간 파일이 저장소에 있다"고 쓰지 않는다.
 
 ## 중단 조건
 - experiment/ 하위 CSV가 없으면 중단

@@ -38,3 +38,25 @@ gen_admet_pass_reinvent,827,reinvent 생성 분자 중 HIA>=0.5 & AMES<=0.5 통�
 gen_admet_pass_pct_reinvent,82.9,reinvent 생성 분자 ADMET 기준 통과율 (%)
 gen_admet_pass_selfies,286,selfies 생성 분자 중 HIA>=0.5 & AMES<=0.5 통과 수
 gen_admet_pass_pct_selfies,36.8,selfies 생성 분자 ADMET 기준 통과율 (%)
+genstd_validity_reinvent,1,REINVENT Mol2Mol Validity (유효 SMILES 비율)
+genstd_uniqueness_reinvent,1,REINVENT Mol2Mol Uniqueness (유효 분자 중 중복 아님)
+genstd_novelty_reinvent,0.9707,REINVENT Mol2Mol Novelty (라이브러리+학습셋+시드에 없음)
+genstd_tanimoto_mean_reinvent,0.715,REINVENT Mol2Mol 시드 대비 Tanimoto 평균
+genstd_sa_mean_reinvent,3.131,REINVENT Mol2Mol SA score 평균 (낮을수록 합성 쉬움)
+genstd_validity_selfies,1,SELFIES 무작위 변이 Validity (유효 SMILES 비율)
+genstd_uniqueness_selfies,1,SELFIES 무작위 변이 Uniqueness (유효 분자 중 중복 아님)
+genstd_novelty_selfies,0.9987,SELFIES 무작위 변이 Novelty (라이브러리+학습셋+시드에 없음)
+genstd_tanimoto_mean_selfies,0.172,SELFIES 무작위 변이 시드 대비 Tanimoto 평균
+genstd_sa_mean_selfies,4.473,SELFIES 무작위 변이 SA score 평균 (낮을수록 합성 쉬움)
+genstd_sa_mean_seed,2.959,출발 시드 10개의 SA score 평균 (비교 기준)
+rvdock_cnn_mean_reinvent100,7.227,REINVENT 생성물 상위 100 CNN affinity 평균
+rvdock_cnn_max_reinvent100,8.033,REINVENT 생성물 상위 100 CNN affinity 최고
+rvdock_cnn_mean_final10,7.209,최종 후보 10 (ChEMBL) CNN affinity 평균
+rvdock_cnn_max_final10,7.505,최종 후보 10 (ChEMBL) CNN affinity 최고
+rvdock_cnn_mean_chembl_all,6.668,ChEMBL 도킹 전체 CNN affinity 평균
+rvdock_cnn_max_chembl_all,7.963,ChEMBL 도킹 전체 CNN affinity 최고
+rvdock_p_vs_final10,0.7829,생성물 vs 최종 후보 10 Mann-Whitney U p값 (>0.05면 동등)
+rvdock_meandiff_vs_final10,0.017,생성물 vs 최종 후보 10 평균 차이
+rvdock_p_vs_chembl_all,1.842e-15,생성물 vs ChEMBL 전체 Mann-Whitney U p값
+rvdock_meandiff_vs_chembl_all,0.559,생성물 vs ChEMBL 전체 평균 차이
+rvdock_n_above_final_max,25,최종 후보 최고값 7.5를 넘는 생성물 수
