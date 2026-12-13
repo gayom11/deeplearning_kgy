@@ -240,8 +240,53 @@ def convert(md_path, out_path):
     doc.save(out_path)
 
 
+
+# ---------------------------------------------------------------------------
+# 지시문 검사
+#
+# 스킬 지침(SKILL.md)의 작성 규칙이 보고서 본문에 그대로 실리는 일이 반복됐다.
+# "~쓰지 않는다", "조회일을 함께 적는다" 같은 문장은 독자에게 줄 정보가 아니라
+# 작성자에게 주는 지시다. 지침에 적어 두는 것만으로는 막히지 않아, 변환 단계에서
+# 걸러낸다. 걸리면 docx를 만들지 않는다.
+#
+# 넓은 어미(예: 단순한 "않는다")는 쓰지 않는다. "이어지지 않는다"처럼 정상적인
+# 서술까지 막기 때문이다. 실제로 유출된 표현만 좁게 나열한다.
+# ---------------------------------------------------------------------------
+INSTRUCTION_PATTERNS = [
+    "쓰지 않는다", "적지 않는다", "넣지 않는다", "쓰면 안 된다",
+    "서술하지 않는다", "단정하지 않는다", "단정하지 않고",
+    "언급하지 않는다", "나열하지 않는다", "혼동하지 않는다",
+    "함께 적는다", "함께 쓴다", "반올림한다",
+    "있었던 것처럼", "것처럼 쓰지", "것처럼 서술",
+    "빠뜨리지 않는다", "지어내지 않는다", "추측하지 않는다",
+    "※",
+]
+
+
+def lint_instructions(md_path):
+    """본문에 남은 지시문을 찾아 목록으로 돌려준다."""
+    hits = []
+    with open(md_path, encoding="utf-8") as fh:
+        for i, line in enumerate(fh, 1):
+            for pat in INSTRUCTION_PATTERNS:
+                if pat in line:
+                    hits.append((i, pat, line.strip()[:110]))
+                    break
+    return hits
+
+
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         raise SystemExit("사용: python md_to_docx.py report/report.md report/report.docx")
+    problems = lint_instructions(sys.argv[1])
+    if problems and "--skip-lint" not in sys.argv:
+        print("변환을 중단했습니다. 본문에 작성 지시문이 남아 있습니다.\n")
+        for ln, pat, text in problems:
+            print(f"  {sys.argv[1]}:{ln}  [{pat}]")
+            print(f"    {text}")
+        print(f"\n{len(problems)}곳입니다. 해당 문장을 지우고 다시 실행하십시오.")
+        print("이 문장들은 독자에게 줄 정보가 아니라 작성자에게 주는 지시입니다.")
+        sys.exit(1)
+
     convert(sys.argv[1], sys.argv[2])
     print("저장:", sys.argv[2])
