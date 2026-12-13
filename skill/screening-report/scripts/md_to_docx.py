@@ -10,6 +10,7 @@
 사용: python md_to_docx.py report/report.md report/report.docx
 이미지 경로는 report.md 가 있는 폴더를 기준으로 읽는다.
 """
+import os
 import re
 import sys
 from pathlib import Path
@@ -295,6 +296,43 @@ def lint_instructions(md_path):
     return hits
 
 
+
+# ---------------------------------------------------------------------------
+# 쪽수 검사
+#
+# 분량 원칙은 13~15쪽이고 상한은 20쪽이다. 사람이 Word로 열어 보기 전에는
+# 알 수 없어 매번 넘겼다. Word COM으로 직접 센다. Word나 pywin32가 없으면
+# 세지 못하므로 경고만 남기고 넘어간다.
+# ---------------------------------------------------------------------------
+MAX_PAGES = 20
+
+
+def count_pages(docx_path):
+    """Word로 쪽수를 센다. 셀 수 없으면 None을 돌려준다."""
+    try:
+        import win32com.client
+    except ImportError:
+        return None
+    word = None
+    try:
+        word = win32com.client.Dispatch("Word.Application")
+        word.Visible = False
+        word.DisplayAlerts = 0
+        doc = word.Documents.Open(os.path.abspath(docx_path),
+                                  ReadOnly=True, AddToRecentFiles=False)
+        doc.Repaginate()
+        pages = doc.ComputeStatistics(2)   # wdStatisticPages
+        doc.Close(False)
+        return int(pages)
+    except Exception:
+        return None
+    finally:
+        if word is not None:
+            try:
+                word.Quit()
+            except Exception:
+                pass
+
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         raise SystemExit("사용: python md_to_docx.py report/report.md report/report.docx")
@@ -313,3 +351,19 @@ if __name__ == "__main__":
 
     convert(sys.argv[1], sys.argv[2])
     print("저장:", sys.argv[2])
+
+    pages = count_pages(sys.argv[2])
+    if pages is None:
+        print("쪽수를 세지 못했습니다. Word로 열어 20쪽 이하인지 확인하십시오.")
+    elif pages > MAX_PAGES:
+        print(f"\n쪽수 {pages}쪽. 상한 {MAX_PAGES}쪽을 넘었습니다.")
+        print("본문을 줄이고 다시 변환하십시오. 줄이는 순서는 아래와 같습니다.")
+        print("  1. 여러 절에 같은 사실이 들어간 곳을 한 절로 모은다.")
+        print("  2. 그림 앞뒤의 같은 설명을 한 번만 남긴다.")
+        print("  3. 표로 보인 수치를 본문에서 다시 읊지 않는다.")
+        print("실험 결과, 모델 선정 근거, 분석, 한계는 지우지 않습니다.")
+        os.remove(sys.argv[2])
+        print(f"{sys.argv[2]}를 지웠습니다. 상한을 넘긴 파일은 남기지 않습니다.")
+        sys.exit(1)
+    else:
+        print(f"쪽수 {pages}쪽 (상한 {MAX_PAGES}쪽)")
