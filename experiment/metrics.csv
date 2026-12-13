@@ -1,0 +1,40 @@
+﻿key,value,note
+chemberta_train_total,3250,ChemBERTa 학습에 사용한 라벨 화합물 수
+chemberta_train_active,2852,Active (pChEMBL >= 7.0)
+chemberta_train_inactive,398,Inactive (pChEMBL < 6.0)
+chemberta_pca_explained_var,0.822,PCA 768 -> 50 누적 설명분산
+chemberta_cv_roc_auc,0.913,5-fold CV ROC-AUC 평균
+chemberta_cv_roc_auc_std,0.018,5-fold CV ROC-AUC 표준편차
+screening_library_size,47049,ChemBERTa로 활성 예측한 스크리닝 화합물 수
+screening_top1000_cutoff,0.905,"상위 1,000개 선별 시 활성 확률 하한"
+admet_mean_HIA_Hou,0.899,ADMET 상위 300개 장 흡수 평균
+admet_mean_AMES,0.317,ADMET 상위 300개 변이원성 평균
+admet_mean_hERG,0.326,ADMET 상위 300개 hERG 억제 평균
+admet_mean_DILI,0.813,ADMET 상위 300개 간독성 평균
+docking_cnn_min,4.68,GNINA CNN affinity 최솟값 (pKd)
+docking_cnn_max,7.96,GNINA CNN affinity 최댓값 (pKd)
+docking_cnn_mean,6.67,GNINA CNN affinity 평균 (pKd)
+docking_vina_min,-11.82,"Vina score 최솟값 (kcal/mol, 낮을수록 강한 결합)"
+generated_total,778,SELFIES 생성 분자 수 (drug-like 필터 통과)
+generated_novel_ratio_pct,73,시드 대비 Tanimoto < 0.4 비율 (%)
+generated_mw_min,200.2,생성 분자 MW 최솟값
+generated_mw_max,519.7,생성 분자 MW 최댓값
+reinvent_version,4.9.34,"REINVENT 버전 (Mol2Mol sampling, CPU)"
+reinvent_prior,m2m_similarity,사용한 prior (Zenodo REINVENT4 priors)
+reinvent_raw_total,1127,"Mol2Mol 생성 분자 수 (중복 제거 후, 필터 전)"
+reinvent_filtered_total,998,drug-like 필터 통과 수 (SELFIES와 동일 기준)
+reinvent_tanimoto_mean,0.715,생성 분자의 시드 대비 Tanimoto 평균
+reinvent_novel_ratio_pct,1,시드 대비 Tanimoto < 0.4 비율 (%)
+reinvent_runtime_min,6.2,CPU 생성 소요 시간 (분)
+gen_cmp_HIA_Hou_reinvent,0.93,REINVENT 생성 분자 HIA_Hou 평균
+gen_cmp_HIA_Hou_selfies,0.761,SELFIES 생성 분자 HIA_Hou 평균
+gen_cmp_AMES_reinvent,0.298,REINVENT 생성 분자 AMES 평균
+gen_cmp_AMES_selfies,0.537,SELFIES 생성 분자 AMES 평균
+gen_cmp_hERG_reinvent,0.365,REINVENT 생성 분자 hERG 평균
+gen_cmp_hERG_selfies,0.409,SELFIES 생성 분자 hERG 평균
+gen_cmp_DILI_reinvent,0.956,REINVENT 생성 분자 DILI 평균
+gen_cmp_DILI_selfies,0.494,SELFIES 생성 분자 DILI 평균
+gen_admet_pass_reinvent,827,reinvent 생성 분자 중 HIA>=0.5 & AMES<=0.5 통과 수
+gen_admet_pass_pct_reinvent,82.9,reinvent 생성 분자 ADMET 기준 통과율 (%)
+gen_admet_pass_selfies,286,selfies 생성 분자 중 HIA>=0.5 & AMES<=0.5 통과 수
+gen_admet_pass_pct_selfies,36.8,selfies 생성 분자 ADMET 기준 통과율 (%)

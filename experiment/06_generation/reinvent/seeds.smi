@@ -1,0 +1,10 @@
+O=C(N1CCOCC1)N1Cc2c(-c3noc(C4CC4)n3)ncn2-c2ccc(F)cc21
+O=c1nc2n(-c3c(F)c(F)c(F)c(F)c3F)c3ccccc3nc-2c(=O)[nH]1
+Cc1cc2nc(C(C)C)c(/C=C/[C@@H](O)C[C@@H](O)CC(=O)[O-])c(-c3ccc(F)cc3)n2n1
+Cc1cc(Cl)cc(-n2c3nc(=O)n(C)c(=O)c-3nc3ccccc32)c1
+C=CCc1c(O)n(Cc2ccccc2)c2nc3c(c(=O)n(C)c(=O)n3C)n2c1=O
+O=C1CN(c2cc3c(cc2F)c(=O)c(C(=O)O)cn3-c2ccc(F)cc2)CCN1
+C#CCc1c(O)n(Cc2ccccc2)c2nc3c(c(=O)n(C)c(=O)n3C)n2c1=O
+CCCc1c2nc(C(=O)[O-])cc(C(F)(F)C(F)(F)C(F)(F)F)c2cc2c(=O)cc(C(=O)[O-])oc12
+Cn1c(=O)nc2n(-c3cccc(Br)c3)c3ccccc3nc-2c1=O
+CNC1CCN(c2nc3c(cc2F)c(=O)c(C(=O)O)cn3C(C)(C)C)C1

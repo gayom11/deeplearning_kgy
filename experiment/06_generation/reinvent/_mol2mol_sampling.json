@@ -1,0 +1,30 @@
+{
+    "run_type": "sampling",
+    "device": "cpu",
+    "version": 4,
+    "tb_logdir": null,
+    "json_out_config": "_mol2mol_sampling.json",
+    "seed": null,
+    "parameters": {
+        "model_file": "C:/Users/KKY/REINVENT4/priors/pubchem_ecfp4_with_count_with_rank_reinvent4_dict_voc.prior",
+        "num_smiles": 3,
+        "smiles_file": "seeds.smi",
+        "target_smiles_path": "",
+        "sample_strategy": "multinomial",
+        "output_file": "generated_reinvent.csv",
+        "target_nll_file": "target_nll.csv",
+        "unique_molecules": true,
+        "randomize_smiles": false,
+        "isomeric_smiles": false,
+        "temperature": 1.0
+    },
+    "scoring": null,
+    "scheduler": null,
+    "responder": null,
+    "filter": null,
+    "stage": null,
+    "learning_strategy": null,
+    "diversity_filter": null,
+    "intrinsic_penalty": null,
+    "inception": null
+}

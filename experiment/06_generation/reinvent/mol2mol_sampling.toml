@@ -1,0 +1,26 @@
+# REINVENT4 Mol2Mol 샘플링
+# 최종 후보 10개(seeds.smi)와 유사한 신규 구조를 생성한다.
+# prior: .m2m_similarity (Zenodo REINVENT4 priors, Apache-2.0)
+
+run_type = "sampling"
+device = "cpu"
+json_out_config = "_mol2mol_sampling.json"
+
+[parameters]
+
+# prior는 저장소에 포함하지 않는다(195 MB). Zenodo에서 받아 priors/ 에 두고
+# 환경변수 REINVENT_PRIOR_BASE 로 그 폴더를 가리킨다.
+#   https://zenodo.org/records/20701824  (REINVENT4 priors, Apache-2.0)
+#   필요한 파일: pubchem_ecfp4_with_count_with_rank_reinvent4_dict_voc.prior
+# 실행 예:
+#   REINVENT_PRIOR_BASE=/path/to/priors reinvent -l mol2mol.log -s 42 mol2mol_sampling.toml
+model_file = ".m2m_similarity"
+smiles_file = "seeds.smi"          # 최종 후보 10개, 1줄 1화합물
+sample_strategy = "multinomial"    # 다양성 확보
+temperature = 1.0
+
+output_file = "generated_reinvent.csv"
+
+num_smiles = 150                   # 입력 1개당 생성 수
+unique_molecules = true
+randomize_smiles = false   # 모델이 randomized SMILES로 학습되지 않음

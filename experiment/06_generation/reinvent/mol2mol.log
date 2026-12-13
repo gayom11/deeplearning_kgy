@@ -1,0 +1,96 @@
+14:53:34 <INFO> Started REINVENT 4.9.34 (C) AstraZeneca 2017, 2023 on 2026-12-13
+14:53:34 <INFO> Command line: C:\Users\KKY\AppData\Local\Programs\Python\Python314\Scripts\reinvent -l mol2mol.log -s 42 C:\Users\KKY\deeplearning_kgy\experiment\06_generation\reinvent\tmpsw9hvxby.toml
+14:53:34 <INFO> Reading run configuration from C:\Users\KKY\deeplearning_kgy\experiment\06_generation\reinvent\tmpsw9hvxby.toml using format toml
+14:53:34 <INFO> User KKY on host KKYPC
+14:53:34 <INFO> Python version 3.14.5
+14:53:34 <INFO> PyTorch version 2.13.0+cpu git cf30153c4c131c8164ee7798e5022d810682e2cb
+14:53:34 <INFO> PyTorch compiled with None
+14:53:34 <INFO> RDKit version 2026.09.2
+14:53:34 <INFO> Platform Windows-11-10.0.26300-SP0
+14:53:34 <INFO> Using CPU AMD64 Family 26 Model 68 Stepping 0, AuthenticAMD
+14:53:34 <INFO> Set seed for all random generators to 42
+14:53:34 <INFO> Writing JSON config file to C:\Users\KKY\deeplearning_kgy\experiment\06_generation\reinvent\_mol2mol_sampling.json
+14:53:34 <INFO> Starting Sampling
+14:53:34 <WARN> C:\Users\KKY\REINVENT4\priors\pubchem_ecfp4_with_count_with_rank_reinvent4_dict_voc.prior does not contain metadata
+14:53:34 <INFO> Number of network parameters: 17,713,863
+14:53:34 <INFO> Network architecture:
+EncoderDecoder(
+  (encoder): Encoder(
+    (layers): ModuleList(
+      (0-5): 6 x EncoderLayer(
+        (self_attn): MultiHeadedAttention(
+          (linears): ModuleList(
+            (0-3): 4 x Linear(in_features=256, out_features=256, bias=True)
+          )
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (feed_forward): PositionwiseFeedForward(
+          (w_1): Linear(in_features=256, out_features=2048, bias=True)
+          (w_2): Linear(in_features=2048, out_features=256, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (sublayer): ModuleList(
+          (0-1): 2 x SublayerConnection(
+            (norm): LayerNorm()
+            (dropout): Dropout(p=0.1, inplace=False)
+          )
+        )
+      )
+    )
+    (norm): LayerNorm()
+  )
+  (decoder): Decoder(
+    (layers): ModuleList(
+      (0-5): 6 x DecoderLayer(
+        (self_attn): MultiHeadedAttention(
+          (linears): ModuleList(
+            (0-3): 4 x Linear(in_features=256, out_features=256, bias=True)
+          )
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (src_attn): MultiHeadedAttention(
+          (linears): ModuleList(
+            (0-3): 4 x Linear(in_features=256, out_features=256, bias=True)
+          )
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (feed_forward): PositionwiseFeedForward(
+          (w_1): Linear(in_features=256, out_features=2048, bias=True)
+          (w_2): Linear(in_features=2048, out_features=256, bias=True)
+          (dropout): Dropout(p=0.1, inplace=False)
+        )
+        (sublayer): ModuleList(
+          (0-2): 3 x SublayerConnection(
+            (norm): LayerNorm()
+            (dropout): Dropout(p=0.1, inplace=False)
+          )
+        )
+      )
+    )
+    (norm): LayerNorm()
+  )
+  (src_embed): Sequential(
+    (0): Embeddings(
+      (lut): Embedding(455, 256)
+    )
+    (1): PositionalEncoding(
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+  )
+  (tgt_embed): Sequential(
+    (0): Embeddings(
+      (lut): Embedding(455, 256)
+    )
+    (1): PositionalEncoding(
+      (dropout): Dropout(p=0.1, inplace=False)
+    )
+  )
+  (generator): Generator(
+    (proj): Linear(in_features=256, out_features=455, bias=True)
+  )
+)
+14:53:34 <INFO> Using generator Mol2Mol
+14:53:34 <INFO> Writing sampled SMILES to CSV file generated_reinvent.csv
+14:53:34 <INFO> Sampling 30 SMILES from model C:/Users/KKY/REINVENT4/priors/pubchem_ecfp4_with_count_with_rank_reinvent4_dict_voc.prior
+14:53:41 <INFO> Removed 0 invalid SMILES
+14:53:41 <INFO> Finished REINVENT on 2026-12-13

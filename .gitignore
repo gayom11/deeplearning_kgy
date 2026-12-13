@@ -36,3 +36,7 @@ __pycache__/
 # OS
 .DS_Store
 Thumbs.db
+
+# REINVENT prior (Zenodo에서 별도 다운로드, 195MB)
+experiment/06_generation/reinvent/priors/
+*.prior
