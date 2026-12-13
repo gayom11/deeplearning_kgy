@@ -58,6 +58,67 @@ FUNCTIONAL_GROUPS = [
 ]
 
 
+# 고리계 판별용 SMARTS. 모델이 고리 이름을 지어내지 못하도록 계산해서 준다.
+# 실제로 보고서가 "아제티딘-이미다졸", "테트라졸-페닐", "페닐-트리아졸"처럼
+# 존재하지 않는 고리명을 써낸 적이 있다. 이름은 여기서만 나온다.
+RING_SYSTEMS = [
+    ("모르폴린", "C1COCCN1"),
+    ("피페라진", "C1CNCCN1"),
+    ("피페리딘", "C1CCNCC1"),
+    ("아제티딘", "C1CNC1"),
+    ("사이클로프로페인", "C1CC1"),
+    ("1,2,4-옥사다이아졸", "c1nonc1"),
+    ("1,3,4-옥사다이아졸", "c1nnco1"),
+    ("테트라졸", "c1nnnn1"),
+    ("1,2,3-트라이아졸", "c1cnnn1"),
+    ("1,2,4-트라이아졸", "c1ncnn1"),
+    ("피라졸", "c1ccnn1"),
+    ("이미다졸", "c1cncn1"),
+    ("싸이아졸", "c1cscn1"),
+    ("옥사졸", "c1cocn1"),
+    ("퓨란", "c1ccoc1"),
+    ("싸이오펜", "c1ccsc1"),
+    ("피롤", "c1cc[nH]c1"),
+    ("피리딘", "c1ccncc1"),
+    ("피리미딘", "c1cncnc1"),
+    ("피라진", "c1cnccn1"),
+    ("피리다진", "c1ccnnc1"),
+    ("벤젠 고리", "c1ccccc1"),
+    ("퀴녹살린", "c1ccc2nccnc2c1"),
+    ("퀴나졸린", "c1ccc2ncncc2c1"),
+    ("퀴놀린", "c1ccc2ncccc2c1"),
+    ("인돌", "c1ccc2[nH]ccc2c1"),
+    ("벤즈이미다졸", "c1ccc2[nH]cnc2c1"),
+    ("퓨린 유사 융합고리", "c1ncc2ncnn2c1"),
+    ("피라졸로[1,5-a]피리미딘", "c1ccn2nccc2n1"),
+    ("이미다조[1,5-a]융합고리", "c1cn2cncc2n1"),
+]
+
+
+def ring_systems(mol):
+    """분자에 실제로 들어 있는 고리계 이름만 돌려준다.
+
+    큰 융합고리가 맞으면 그것을 구성하는 작은 고리는 빼서 중복을 줄인다.
+    """
+    found = []
+    for name, smarts in RING_SYSTEMS:
+        patt = Chem.MolFromSmarts(smarts)
+        if patt is not None and mol.HasSubstructMatch(patt):
+            found.append(name)
+    # 융합고리가 잡혔으면 그 부분고리는 이름에서 뺀다
+    fused = {"퀴녹살린": ["벤젠 고리", "피라진"],
+             "퀴나졸린": ["벤젠 고리", "피리미딘"],
+             "퀴놀린": ["벤젠 고리", "피리딘"],
+             "인돌": ["벤젠 고리", "피롤"],
+             "벤즈이미다졸": ["벤젠 고리", "이미다졸"],
+             "피라졸로[1,5-a]피리미딘": ["피라졸", "피리미딘"]}
+    drop = set()
+    for big, smalls in fused.items():
+        if big in found:
+            drop.update(smalls)
+    return [f for f in found if f not in drop]
+
+
 def fingerprint(mol):
     return AllChem.GetMorganFingerprintAsBitVect(mol, 2, nBits=2048)
 
@@ -73,6 +134,7 @@ def analyze(mol):
         if n:
             groups[name] = n
     return {
+        "ring_systems": ring_systems(mol),
         "murcko_scaffold": Chem.MolToSmiles(scaffold) if scaffold else "",
         "ring_count": Descriptors.RingCount(mol),
         "aromatic_rings": Descriptors.NumAromaticRings(mol),
@@ -138,7 +200,8 @@ def main():
     for r in records:
         print(f"\n{r['molecule_chembl_id']}  CNNaffinity {r['CNNaffinity']}  "
               f"pIC50 {r['pred_pIC50']}  logS {r['pred_logS']}")
-        print(f"  골격       : {r['murcko_scaffold']}")
+        print(f"  고리계     : {', '.join(r['ring_systems']) or '판별 안 됨'}")
+        print(f"  골격 SMILES: {r['murcko_scaffold']}")
         print(f"  고리 {r['ring_count']}개 (방향족 {r['aromatic_rings']}) | "
               f"HBD {r['hbd']} HBA {r['hba']} | TPSA {r['tpsa']} | "
               f"회전결합 {r['rotatable_bonds']}")
@@ -155,6 +218,11 @@ def main():
         "candidates": records,
         "shared_scaffold": shared,
         "reference_drugs": REFERENCE_DRUGS,
+        "ring_name_note": (
+            "ring_systems는 SMARTS로 확인한 고리계 이름이다. 여기 없는 고리 이름을 "
+            "추측해서 쓰지 않는다. 목록이 비면 고리 이름을 적지 말고 고리 개수와 "
+            "방향족 고리 수만 쓴다."
+        ),
         "hbond_note": (
             "HBD/HBA는 분자 구조에서 센 수소결합 공여체·수용체의 개수이며, "
             "단백질과 실제로 수소결합을 형성한다는 뜻이 아니다. 포즈별 상호작용을 "

@@ -2,6 +2,12 @@
  "top_n": 3,
  "candidates": [
   {
+   "ring_systems": [
+    "모르폴린",
+    "사이클로프로페인",
+    "이미다졸",
+    "벤젠 고리"
+   ],
    "murcko_scaffold": "O=C(N1CCOCC1)N1Cc2c(-c3noc(C4CC4)n3)ncn2-c2ccccc21",
    "ring_count": 6,
    "aromatic_rings": 3,
@@ -34,6 +40,10 @@
    "shares_scaffold_with_approved": []
   },
   {
+   "ring_systems": [
+    "피리미딘",
+    "퀴녹살린"
+   ],
    "murcko_scaffold": "O=c1nc2n(-c3ccccc3)c3ccccc3nc-2c(=O)[nH]1",
    "ring_count": 4,
    "aromatic_rings": 2,
@@ -64,6 +74,10 @@
    "shares_scaffold_with_approved": []
   },
   {
+   "ring_systems": [
+    "벤젠 고리",
+    "피라졸로[1,5-a]피리미딘"
+   ],
    "murcko_scaffold": "c1ccc(-c2ccnc3ccnn23)cc1",
    "ring_count": 3,
    "aromatic_rings": 3,
@@ -101,6 +115,7 @@
   "Dabrafenib": "CC(C)(C)c1nc(-c2cccc(NS(=O)(=O)c3c(F)cccc3F)c2F)c(-c2ccnc(N)n2)s1",
   "Encorafenib": "COC(=O)NC(C)c1nc2cc(-c3cnc(NC(C)C)nc3)c(F)cc2[nH]1"
  },
+ "ring_name_note": "ring_systems는 SMARTS로 확인한 고리계 이름이다. 여기 없는 고리 이름을 추측해서 쓰지 않는다. 목록이 비면 고리 이름을 적지 말고 고리 개수와 방향족 고리 수만 쓴다.",
  "hbond_note": "HBD/HBA는 분자 구조에서 센 수소결합 공여체·수용체의 개수이며, 단백질과 실제로 수소결합을 형성한다는 뜻이 아니다. 포즈별 상호작용을 분석하지 않았으므로 '형성한다'가 아니라 '가능성이 있다'까지만 서술한다.",
  "salt_note": "조각이 2개 이상인 후보는 이온성 염 형태다. 예측 logS가 높게 나오는 직접적 원인이므로, 용해도 우위를 설명할 때 염 형태를 함께 밝힌다.",
  "novelty_note": "승인약과의 Tanimoto는 Morgan r=2, 2048bit 기준이다. 최종 후보는 선정 단계에서 기존 약물과 Tanimoto < 0.7을 요구했다."
