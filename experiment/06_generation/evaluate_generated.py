@@ -101,7 +101,12 @@ def plot_chemical_space(df, seeds, out_path):
     print(f"Figure: {out_path}")
 
 
-def plot_novel_structures(df, out_path, n_show=10):
+def plot_novel_structures(df, out_path, n_show=4):
+    """신규성 상위 분자 구조.
+
+    10개를 5열로 늘어놓으면 보고서 폭(16.6cm)에 맞출 때 구조식이 뭉개진다.
+    대표 4개만 2열로 보이고, 전체 분포는 fig11이 맡는다.
+    """
     novel = df.nsmallest(n_show, "max_sim_to_candidates")
     mols, legends = [], []
     for _, r in novel.iterrows():
@@ -113,7 +118,7 @@ def plot_novel_structures(df, out_path, n_show=10):
         legends.append(f"Sim={r['max_sim_to_candidates']:.2f}\nMW={r['MW']:.0f}")
     if not mols:
         return
-    img = Draw.MolsToGridImage(mols, molsPerRow=5, subImgSize=(300, 250), legends=legends)
+    img = Draw.MolsToGridImage(mols, molsPerRow=2, subImgSize=(420, 340), legends=legends)
     img.save(out_path)
     print(f"Figure: {out_path}")
 
