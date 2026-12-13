@@ -1,0 +1,112 @@
+pdb_id,resolution_A,is_v600e,has_drug_ligand,approved_drug,ligands,title,queried_on
+1UWH,2.95,False,True,,BAX,The complex of wild type B-RAF and BAY439006.,2026-12-13
+1UWJ,3.5,False,True,,BAX,The complex of mutant V599E B-RAF and BAY439006.,2026-12-13
+2FB8,2.9,False,True,,215,Structure of the B-Raf kinase domain bound to SB-590885,2026-12-13
+35VB,2.85,False,True,,GNP,Crystal structure of KRAS G13C (GMPPNP-bound) in complex with RAS-binding domain (RBD) and cysteine-rich domain (CRD) of BRAF,2026-12-13
+3C4C,2.57,False,True,,324,B-Raf Kinase in Complex with PLX4720,2026-12-13
+3D4Q,2.8,False,True,,SM5,Pyrazole-based inhibitors of B-Raf kinase,2026-12-13
+3IDP,2.7,True,True,,L1E,B-Raf V600E kinase domain in complex with an aminoisoquinoline inhibitor,2026-12-13
+3II5,2.79,False,True,,831,The Complex of wild-type B-RAF with Pyrazolo pyrimidine inhibitor,2026-12-13
+3NY5,1.993,False,False,,,Crystal structure of the RBD domain of serine/threonine-protein kinase B-raf from Homo sapiens. Northeast Structural Genomics Consortium Target HR4694F,2026-12-13
+3OG7,2.45,True,True,Vemurafenib,032,B-Raf Kinase V600E oncogenic mutant in complex with PLX4032,2026-12-13
+3PPJ,3.7,False,True,,FOI,Human B-Raf Kinase in Complex with a Furopyridine Inhibitor,2026-12-13
+3PPK,3.0,False,True,,FNI,Human B-Raf Kinase in Complex with a Non-Oxime Furopyridine Inhibitor,2026-12-13
+3PRF,2.9,False,True,,FP3,Crystal Structure of Human B-Raf Kinase Domain in Complex with a Non-Oxime Furopyridine Inhibitor,2026-12-13
+3PRI,3.5,False,True,,FP4,Crystal Structure of Human B-Raf Kinase in Complex with a Non-Oxime Furopyridine Inhibitor,2026-12-13
+3PSB,3.4,False,True,,SM6,"Furo[2,3-c]pyridine-based Indanone Oximes as Potent and Selective B-Raf Inhibitors",2026-12-13
+3PSD,3.6,False,True,,SM7,Non-oxime pyrazole based inhibitors of B-Raf kinase,2026-12-13
+3Q4C,3.2,False,True,,RSW,Crystal Structure of Wild Type BRAF kinase domain in complex with organometallic inhibitor CNS292,2026-12-13
+3Q96,3.1,False,True,,0NF,B-Raf kinase domain in complex with a tetrahydronaphthalene inhibitor,2026-12-13
+3SKC,3.2,False,True,,BR2,Human B-Raf Kinase in Complex with an Amide Linked Pyrazolopyridine Inhibitor,2026-12-13
+3TV4,3.4,False,True,,TV4,Human B-Raf Kinase Domain in Complex with an Bromopyridine Benzamide Inhibitor,2026-12-13
+3TV6,3.3,False,True,,B0R,Human B-Raf Kinase Domain in Complex with a Methoxypyrazolopyridinyl Benzamide Inhibitor,2026-12-13
+4CQE,2.3,True,True,,CQE,B-Raf Kinase V600E mutant in complex with a diarylthiazole B-Raf Inhibitor,2026-12-13
+4DBN,3.15,False,True,,0JA,"Crystal Structure of the Kinase domain of Human B-raf with a [1,3]thiazolo[5,4-b]pyridine derivative",2026-12-13
+4E26,2.55,False,True,,734,BRAF in complex with an organic inhibitor 7898734,2026-12-13
+4E4X,3.6,False,True,,T1Q,"Crystal Structure of B-Raf Kinase Domain in Complex with a Dihydropyrido[2,3-d]pyrimidinone-based Inhibitor",2026-12-13
+4EHE,3.3,False,True,,RI8,B-Raf Kinase Domain in Complex with an Aminothienopyrimidine-based Inhibitor,2026-12-13
+4EHG,3.5,True,True,,RI9,B-Raf Kinase Domain in Complex with an Aminopyridimine-based Inhibitor,2026-12-13
+4FC0,2.95,False,True,,0T2,Crystal Structure of Human Kinase Domain of B-raf with a DFG-out Inhibitor,2026-12-13
+4FK3,2.65,True,True,,325,B-Raf Kinase V600E Oncogenic Mutant in Complex with PLX3203,2026-12-13
+4G9C,3.5,False,True,,0WP,Human B-Raf Kinase Domain bound to a Type II Pyrazolopyridine Inhibitor,2026-12-13
+4G9R,3.2,True,True,,B1E,B-Raf V600E Kinase Domain Bound to a Type II Dihydroquinazoline Inhibitor,2026-12-13
+4H58,3.1,False,True,,10Z,BRAF in complex with compound 3,2026-12-13
+4JVG,3.09,False,True,,B96,B-Raf Kinase in Complex with Birb796,2026-12-13
+4KSP,2.93,False,True,,1SU,Crystal Structure of Human B-raf bound to a DFG-out Inhibitor TAK-632,2026-12-13
+4KSQ,3.3,False,True,,1SW,Crystal Structure of Human B-raf bound to a DFG-out Inhibitor 5B,2026-12-13
+4MBJ,3.6,False,True,,DFS,Human B-Raf Kinase Domain in Complex with an Imidazopyridine-based Inhibitor,2026-12-13
+4MNE,2.8483,False,True,,"ACP,573",Crystal structure of the BRAF:MEK1 complex,2026-12-13
+4MNF,2.802,True,True,,29L,Crystal structure of BRAF-V600E bound to GDC0879,2026-12-13
+4PP7,3.4,True,True,,2VX,Highly Potent and Selective 3-N-methylquinazoline-4(3H)-one Based Inhibitors of B-RafV600E Kinase,2026-12-13
+4R5Y,3.5,True,True,,3K3,The complex structure of Braf V600E kinase domain with a novel Braf inhibitor,2026-12-13
+4RZV,2.994,False,True,Vemurafenib,032,Crystal structure of the BRAF (R509H) kinase domain monomer bound to Vemurafenib,2026-12-13
+4RZW,3.493,False,True,,B1E,Crystal structure of BRAF (R509H) kinase domain bound to AZ628,2026-12-13
+4WO5,2.83,False,True,,324,Crystal structure of a BRAF kinase domain monomer,2026-12-13
+4XV1,2.47,True,True,,904,B-Raf Kinase V600E oncogenic mutant in complex with PLX7904,2026-12-13
+4XV2,2.5,True,True,Dabrafenib,P06,B-Raf Kinase V600E oncogenic mutant in complex with Dabrafenib,2026-12-13
+4XV3,2.8,True,True,,P02,B-Raf Kinase V600E oncogenic mutant in complex with PLX7922,2026-12-13
+4XV9,2.0,False,True,,1OO,B-Raf Kinase domain in complex with PLX5568,2026-12-13
+4YHT,3.05,False,True,,4EF,bRaf complexed with an inhibitor,2026-12-13
+5C9C,2.7,True,True,,4Z5,CRYSTAL STRUCTURE OF BRAF(V600E) IN COMPLEX WITH LY3009120 COMPND,2026-12-13
+5CSW,2.66,False,True,Dabrafenib,P06,B-RAF in complex with Dabrafenib,2026-12-13
+5CSX,2.51,False,True,,54J,CRYSTAL STRUCTURE OF B-RAF IN COMPLEX WITH BI 882370,2026-12-13
+5CT7,3.17,False,True,,55J,BRAF in Complex with RAF265,2026-12-13
+5FD2,2.89,False,True,,5XJ,B-Raf wild-type kinase domain in complex with a purinylpyridinylamino-based inhibitor,2026-12-13
+5HI2,2.512,False,True,,BAX,BRAF Kinase domain b3aC loop deletion mutant in complex with sorafenib,2026-12-13
+5HID,2.5,False,True,,B1E,BRAF Kinase domain b3aC loop deletion mutant in complex with AZ628,2026-12-13
+5HIE,3.0,False,True,Dabrafenib,P06,BRAF Kinase domain b3aC loop deletion mutant in complex with dabrafenib,2026-12-13
+5ITA,1.95,False,True,,6DC,Crystal Structure of BRAF Kinase Domain Bound to AZ-VEM,2026-12-13
+5JRQ,2.287,True,True,,6N9,BRAFV600E Kinase Domain In Complex with Chemically Linked Vemurafenib Inhibitor VEM-6-VEM,2026-12-13
+5JSM,2.19,True,True,,6NB,BRAFV600E Kinase Domain In Complex with Chemically Linked Vemurafenib Inhibitor VEM-3-VEM,2026-12-13
+5JT2,2.702,True,True,,6NC,BRAFV600E Kinase Domain In Complex with Chemically Linked Vemurafenib Inhibitor VEM-BISAMIDE,2026-12-13
+5VAL,2.26,False,True,,92D,BRAF in Complex with N-(3-(tert-butyl)phenyl)-4-methyl-3-(6-morpholinopyrimidin-4-yl)benzamide,2026-12-13
+5VAM,2.1,False,True,,92J,BRAF in Complex with RAF709,2026-12-13
+5VR3,2.102,False,False,,,Crystal structure of the BRS domain of BRAF,2026-12-13
+5VYK,1.749,False,False,,,Crystal structure of the BRS domain of BRAF in complex with the CC-SAM domain of KSR1,2026-12-13
+6B8U,2.68,False,True,,8EN,Crystals Structure of B-Raf kinase domain in complex with an Imidazopyridinyl benzamide inhibitor,2026-12-13
+6CAD,2.55,False,True,,EU4,Crystal structure of RAF kinase domain bound to the inhibitor 2a,2026-12-13
+6N0P,2.37,False,True,,K81,BRAF in complex with N-(3-(2-(2-hydroxyethoxy)-6-morpholinopyridin-4-yl)-4-methylphenyl)-2-(trifluoromethyl)isonicotinamide (LXH254),2026-12-13
+6N0Q,2.04,False,True,,K7S,"BRAF in complex with N-(4-methyl-3-(1-methyl-2-oxo-2,3-dihydro-1H-benzo[d]imidazol-5-yl)phenyl)-3-(trifluoromethyl)benzamide.",2026-12-13
+6NSQ,3.05,False,True,,KZP,Crystal structure of BRAF kinase domain bound to the inhibitor 2l,2026-12-13
+6P3D,2.11,True,True,,0LI,The co-crystal structure of BRAF(V600E) with ponatinib,2026-12-13
+6P7G,2.65,True,True,,E7M,The co-crystal structure of BRAF(V600E) with PHI1,2026-12-13
+6PP9,2.59,False,True,,"ANP,LCJ",Crystal structure of BRAF:MEK1 complex,2026-12-13
+6U2G,2.886,False,True,,ACP,BRAF-MEK complex with AMP-PCP bound to BRAF,2026-12-13
+6U2H,2.5,False,True,,29L,BRAF dimer bound to 14-3-3,2026-12-13
+6UUO,3.288,False,True,,QH1,Crystal structure of BRAF kinase domain bound to the PROTAC P4B,2026-12-13
+6V2U,3.78,False,True,Dabrafenib,P06,Crystal structure of the insect cell-expressed WT-BRAF kinase in complex with Dabrafenib,2026-12-13
+6V2W,3.12,False,True,,ANP,Crystal structure of the BRAF:MEK1 kinases in complex with AMPPNP,2026-12-13
+6V34,3.15,True,True,,QOP,Crystal structure of BRAF V600E oncogenic mutant in complex with TAK-580,2026-12-13
+6XAG,3.3,False,False,,,Apo BRAF dimer bound to 14-3-3,2026-12-13
+6XFP,2.0,False,True,,V1Y,Crystal Structure of BRAF kinase domain bound to Belvarafenib,2026-12-13
+6XLO,2.493,False,True,,V5J,Crystal structure of bRaf in complex with inhibitor,2026-12-13
+7K0V,1.93,False,True,,VQP,Crystal structure of bRaf in complex with inhibitor GNE-0749,2026-12-13
+7M0T,3.19,False,True,,"ANP,3EW",Crystal structure of the BRAF:MEK1 kinases in complex with AMPPNP and Selumetinib,2026-12-13
+7M0U,3.09,False,True,,"ANP,QO7",Crystal structure of the BRAF:MEK1 kinases in complex with AMPPNP and Binimetinib,2026-12-13
+7M0V,3.16,False,True,,"ANP,EUI",Crystal structure of the BRAF:MEK1 kinases in complex with AMPPNP and Cobimetinib,2026-12-13
+7M0W,3.09,False,True,,"ANP,QOA",Crystal structure of the BRAF:MEK1 kinases in complex with AMPPNP and Pimasertib,2026-12-13
+7M0X,2.47,False,True,,"ANP,4BM",Crystal structure of the BRAF:MEK1 kinases in complex with AMPPNP and PD0325901,2026-12-13
+7M0Y,3.45,False,True,,"ANP,QOM",Crystal structure of the BRAF:MEK1 kinases in complex with AMPPNP and Trametinib,2026-12-13
+7M0Z,3.12,False,True,,"ANP,CHU",Crystal structure of the BRAF:MEK1 kinases in complex with AMPPNP and CH5126766,2026-12-13
+7P3V,2.37,True,True,,5I4,B-Raf V600E structure bound to a new inhibitor,2026-12-13
+7SHV,2.88,False,True,,29L,Crystal structure of BRAF kinase domain bound to GDC0879,2026-12-13
+8C7X,1.65,False,True,,TXV,Crystal structure of BRAF in complex with a hybrid compound 6,2026-12-13
+8C7Y,1.65,True,True,,TXV,Crystal structure of BRAF V600E in complex with a hybrid compound 6,2026-12-13
+8F7P,2.74,False,True,,K81,BRAF kinase in complex with LXH254 (naporafenib),2026-12-13
+8JNA,1.7,False,False,,,"CRAF ras-binding domain chimera, apo form",2026-12-13
+8JNB,1.62,False,True,,USX,"CRAF ras-binding domain chimera, ligand complex",2026-12-13
+8QQG,2.979,False,True,,WJ9,Structure of BRAF in Complex With Exarafenib (KIN-2787).,2026-12-13
+8VSO,1.5,False,True,,WQN,"Ternary structure of 14-3-3 sigma, BRAF phosphopeptide (pS365) and compound 78 (1124378)",2026-12-13
+9AXX,2.07,False,True,,"A1AHE,ANP",Crystal structure of BRAF/MEK1 complex with NST-628 and an active RAF dimer,2026-12-13
+9AXY,3.6,False,True,,"ANP,A1AHE",Crystal structure of BRAF/MEK complex with NST-628 and inactive RAF,2026-12-13
+9BFB,1.92,False,True,,A1AN9,Crystal structure of BRAF kinase domain with PF-07284890,2026-12-13
+9BP8,1.73,False,True,,A1AQY,Crystal structure of BRAF kinase domain with PF-07799933,2026-12-13
+9ECU,3.46,False,True,,"ANP,A1BIS",Crystal structure of the inactive BRAF/MEK1 complex bound to IK-595,2026-12-13
+9EW6,1.65,False,False,,,Binary structure of 14-3-3s and BRAF phosphopeptide (pS365),2026-12-13
+9F35,2.3,False,False,,,Co-crystal structure of 14-3-3sigma in complex with B-Raf pS365 phosphopeptide,2026-12-13
+9RTQ,2.91,False,True,,ANP,Crystal structure of BRAF:MEK1 complex with symmetric dimer interface bound to AMPPNP,2026-12-13
+9RTR,2.6,False,True,,ANP,Crystal structure of BRAF:MEK1 complex with asymmetric dimer interface bound to AMPPNP,2026-12-13
+9RTS,2.3,False,True,,ADP,Crystal structure of BRAF:MEK1(pS222) complex with asymmetric dimer interface bound to ADP,2026-12-13
+9TWB,2.45,False,True,,ADP,Crystal structure of BRAF(val600):MEK1(pS222) complex with asymmetric dimer interface bound to ADP,2026-12-13
+9ZBO,2.845,False,True,,A1C1X,Tumor-selective MAPK and growth suppression by a Type 1 RAF inhibitor,2026-12-13
+8F7O,3.54,False,True,,QOP,BRAF kinase in complex with TAK580 (tovorafenib),2026-12-13

@@ -21,11 +21,58 @@ description: BRAF V600E 타겟 피부 흑색종 virtual screening 보고서 작�
 | ChEMBL Target | CHEMBL5145 (IC50 데이터 11,017건) | https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL5145/ |
 | PDB 구조 | 3OG7 — BRAF V600E kinase domain + PLX4032(Vemurafenib), **V600E mutant**, 2.45 Å, Homo sapiens | https://www.rcsb.org/structure/3OG7 |
 
+### 하위유형으로 좁힌 이유 (보고서 1절에 쓴다)
+
+상위 개념인 melanoma가 아니라 cutaneous melanoma를 대상으로 삼았다. 근거는
+experiment/00_data_collection/target_selection.csv 에 있다.
+
+| 대상 | 연관 타겟 수 | BRAF 순위·점수 |
+|---|---|---|
+| melanoma (MONDO_0005105) | 13,667 | 2위 0.853 |
+| cutaneous melanoma (MONDO_0005012) | 3,674 | 2위 0.701 |
+
+melanoma는 발생 조직이 다른 하위유형을 함께 묶는 상위 개념이라 구동 유전자가 섞인다.
+실제로 melanoma 연관 상위 12위 안에는 포도막 흑색종의 구동 유전자인 GNAQ(0.720)와
+BAP1(0.816)이 들어 있으나, cutaneous melanoma 상위 12위에는 둘 다 없다.
+하나의 타겟을 억제해 치료 효과를 기대하려면 그 타겟이 구동 유전자인 집단으로 좁혀야
+하므로, BRAF V600E가 주된 구동 변이인 피부 흑색종으로 범위를 정했다.
+
+여기에 더해 피부 흑색종은 (1) BRAF V600E가 환자의 약 50%에서 발견되어 대상 환자군이
+크고, (2) FDA 승인 BRAF V600E 억제제가 3종 존재해 이 타겟이 소분자로 조절 가능함이
+이미 입증되어 있으며, (3) ChEMBL에 IC50 11,017건이 축적되어 활성 분류 모델을 학습할
+라벨 데이터를 확보할 수 있다. 세 번째는 이 과제의 파이프라인이 성립하기 위한 조건이다.
+
+### PDB 구조를 3OG7로 정한 이유 (보고서 2절에 쓴다)
+
+experiment/00_data_collection/structure_selection.csv 에 RCSB 조회 결과가 있다.
+BRAF(P15056) X-ray 구조는 111건이며, 아래 기준을 순서대로 적용했다.
+
+| 기준 | 이유 | 남은 구조 |
+|---|---|---|
+| V600E 돌연변이체 | 야생형은 억제 대상 상태가 아니다 | 21건 (리간드 보유 포함) |
+| 약물성 리간드 공결정 | 결합 포켓을 리간드 좌표로 정의해야 임의성이 없다 | 〃 |
+| FDA 승인약과의 복합체 | 임상에서 검증된 결합 부위를 그대로 쓴다 | 2건 |
+| 해상도가 더 높은 쪽 | 좌표 정확도 | **3OG7 선택** |
+
+| PDB | 해상도 | 결합 약물 |
+|---|---|---|
+| **3OG7** | **2.45 Å** | **Vemurafenib (2011년 최초 승인)** |
+| 4XV2 | 2.50 Å | Dabrafenib |
+
+도킹 탐색 박스는 3OG7에 들어 있는 Vemurafenib(리간드 코드 032)의 좌표를 기준으로
+잡았다(`--autobox_ligand crystal_ligand.pdb --autobox_add 4`). 승인약이 실제로
+결합해 있던 자리를 그대로 쓰므로 포켓 설정에 임의성이 없다.
+
+한계도 함께 쓴다: 3OG7은 결정화를 위해 표면 잔기 16곳이 치환된 구성이며
+(I544A, I551K, Q562R 등), 그래서 PDB의 mutation 주석에는 V600E가 아니라 이들이
+기록되어 있다. 제목에만 V600E가 명시된다. 활성 부위는 영향을 받지 않으나,
+구조 기반 예측의 전제로 언급한다.
+
 참고 1: BRAF V600E 돌연변이 자체가 약물 타겟이므로 야생형이 아닌 mutant 구조(3OG7)를 도킹에 사용한다. 다른 타겟(EGFR 등)을 언급하지 않는다.
 
 참고 2: 3OG7은 결정화를 위해 AKAP9-BRAF 융합 구성으로 해석된 구조여서 PDB의 UniProt 참조는 Q5IBP5이다. 도킹에 사용한 잔기 1175-1446 영역은 BRAF(P15056)의 키나제 도메인에 해당한다. 보고서 2절에 이 내용을 한 줄로 쓴다.
 
-참고 3: 위 표의 Open Targets 점수는 2026-11-23 조회값이다. 보고서에 조회일을 함께 쓴다.
+참고 3: Open Targets 점수와 RCSB 구조 목록은 2026-12-13에 재조회해 확인했다(selection_summary.json). DB 갱신으로 값이 바뀔 수 있으므로 보고서에 조회일을 함께 쓴다.
 
 기존 FDA 승인 BRAF 억제제:
 | 약물 | 세대 | 작용기전 | 승인 |
@@ -37,6 +84,9 @@ description: BRAF V600E 타겟 피부 흑색종 virtual screening 보고서 작�
 ## 읽어야 할 파일과 용도
 | 파일 | 용도 |
 |------|------|
+| experiment/00_data_collection/target_selection.csv | 질병별 연관 타겟 순위. 하위유형 선택 근거 |
+| experiment/00_data_collection/structure_selection.csv | BRAF X-ray 구조 111건과 선별 기준 통과 여부 |
+| experiment/00_data_collection/selection_summary.json | 1~2절에 인용할 확정 수치 |
 | experiment/counts.csv | 단계별 후보 수 (stage, n, type). type=sequential / parallel 구분 |
 | experiment/metrics.csv | 모델 성능 지표 (ROC-AUC, 학습 데이터 구성, 도킹 범위 등). 본문 수치는 여기서만 인용 |
 | experiment/audit.csv | 후보별 단계 통과/탈락/이유 (ID 역추적) |
@@ -48,6 +98,7 @@ description: BRAF V600E 타겟 피부 흑색종 virtual screening 보고서 작�
 ## 산출물 재현 스크립트 (실행 순서)
 | 순서 | 스크립트 | 산출물 |
 |------|----------|--------|
+| 0 | experiment/00_data_collection/select_target_and_structure.py | target_selection.csv, structure_selection.csv, selection_summary.json |
 | 1 | experiment/00_data_collection/fetch_braf_training.py | braf_training_data.csv |
 | 2 | experiment/00_data_collection/fetch_screening_library.py | screening_library.csv |
 | 3 | experiment/01_preprocessing/preprocess.py | training_filtered.csv, screening_filtered.csv, fig01 |
@@ -100,8 +151,8 @@ GPU 없이 REINVENT를 실행했다. README의 "if no GPU is installed in your c
 ## 보고서 구조 (최대 15쪽, 본문 11pt 고정, 한국어, 학술 문체)
 제목: "딥러닝 기반 BRAF V600E 타겟 흑색종 신약 후보 물질 Virtual Screening"
 
-1. 서론 (0.5쪽): 질병·타겟 근거 URL 표, 기존 BRAF 억제제 표.
-2. 타겟 단백질 (0.5쪽): PDB 3OG7, V600E mutant vs wild-type 설명.
+1. 서론 (0.5쪽): 질병·타겟 근거 URL 표, 하위유형으로 좁힌 이유, 기존 BRAF 억제제 표.
+2. 타겟 단백질 (0.5쪽): 구조 선별 기준 표(111건 → 3OG7), 승인약 공결정 2건 비교, 표면 변이 한계.
 3. 파이프라인 (1쪽): counts.csv의 sequential 표와 parallel 표를 각각 작성. fig10 삽입.
 4. 모델 선정 (1쪽): 모델 8종 표(REINVENT 포함). CPU+Docker 제약. 실패 기록.
 5. 실험 결과 (4쪽): 그림 중심, 각 절 5줄 이내.

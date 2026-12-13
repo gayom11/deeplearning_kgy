@@ -1,0 +1,24 @@
+{
+ "queried_on": "2026-12-13",
+ "braf_rank_cutaneous": 2,
+ "braf_score_cutaneous": 0.7006949457604449,
+ "cdkn2a_score_cutaneous": 0.7869989459880884,
+ "total_targets_cutaneous": 3674,
+ "total_targets_melanoma": 13667,
+ "braf_xray_total": 111,
+ "v600e_with_ligand": 21,
+ "approved_drug_structures": [
+  {
+   "pdb_id": "3OG7",
+   "resolution_A": 2.45,
+   "approved_drug": "Vemurafenib"
+  },
+  {
+   "pdb_id": "4XV2",
+   "resolution_A": 2.5,
+   "approved_drug": "Dabrafenib"
+  }
+ ],
+ "chosen_pdb": "3OG7",
+ "chosen_resolution_A": 2.45
+}
