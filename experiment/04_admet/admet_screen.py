@@ -108,11 +108,16 @@ def plot_admet_radar(df_top, fig_path):
     if len(available) < 3:
         return
 
+    # 가로 1줄로 늘어놓으면 보고서 폭(16.6cm)에 맞출 때 높이가 3cm 아래로 눌려
+    # 축 라벨을 읽을 수 없다. 3열 격자로 배치해 가로세로비를 1.5:1 수준으로 둔다.
     n_compounds = min(5, len(df_top))
-    fig, axes = plt.subplots(1, n_compounds, figsize=(4*n_compounds, 4),
+    ncols = 3
+    nrows = int(np.ceil(n_compounds / ncols))
+    fig, axes = plt.subplots(nrows, ncols, figsize=(4.2*ncols, 4.4*nrows),
                               subplot_kw=dict(polar=True))
-    if n_compounds == 1:
-        axes = [axes]
+    axes = np.atleast_1d(axes).ravel()
+    for ax in axes[n_compounds:]:      # 남는 칸은 숨긴다
+        ax.set_visible(False)
 
     for idx, (_, row) in enumerate(df_top.head(n_compounds).iterrows()):
         ax = axes[idx]
@@ -132,11 +137,13 @@ def plot_admet_radar(df_top, fig_path):
         ax.plot(angles, values, "o-", linewidth=2)
         ax.fill(angles, values, alpha=0.25)
         ax.set_xticks(angles[:-1])
-        ax.set_xticklabels(labels, fontsize=7)
+        ax.set_xticklabels(labels, fontsize=9)
         ax.set_ylim(0, 1)
-        ax.set_title(row["molecule_chembl_id"], fontsize=9, fontweight="bold", pad=15)
+        ax.tick_params(axis="y", labelsize=8)
+        ax.set_title(row["molecule_chembl_id"], fontsize=11, fontweight="bold", pad=18)
 
-    plt.suptitle("ADMET Profile — Top Candidates", fontsize=13, fontweight="bold")
+    plt.suptitle("ADMET Profile — ADMET 평가 단계 상위 5개 화합물",
+                 fontsize=13, fontweight="bold")
     plt.tight_layout()
     plt.savefig(fig_path, dpi=150, bbox_inches="tight")
     plt.close()

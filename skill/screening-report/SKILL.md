@@ -66,7 +66,7 @@ description: BRAF V600E 타겟 피부 흑색종 virtual screening 보고서 작�
 | 14 | experiment/generate_audit.py | audit.csv |
 | 15 | experiment/plot_funnel.py | counts.csv, fig10 |
 | 16 | experiment/generate_metrics.py | metrics.csv |
-| 17 | generate_report.py (SOLAR_API_KEY 필요) | report/final.docx |
+| 17 | skill/screening-report/scripts/md_to_docx.py (report.md → docx 변환) | report/final.docx |
 
 ## 모델 8종 (각 모델의 결과를 하나의 점수로 임의 통합하지 않는다)
 | 모델 | 유형 | 입력 | 출력 | 판정 기준 |

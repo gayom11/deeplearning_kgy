@@ -2,7 +2,7 @@
 보고서에 인용되는 모델 성능 수치를 실제 산출물에서 다시 계산하여 metrics.csv로 저장한다.
 
 보고서 본문의 숫자를 사람이 손으로 적지 않고, 이 파일을 통해서만 주입하기 위한 단계.
-generate_report.py가 metrics.csv를 읽어 Solar Pro4 프롬프트에 그대로 넣는다.
+보고서를 쓰는 에이전트가 metrics.csv를 직접 읽어 본문 수치로 인용한다.
 
 출력: experiment/metrics.csv  (key, value, note)
 """
