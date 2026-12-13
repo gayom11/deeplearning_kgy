@@ -88,6 +88,8 @@ BRAF(P15056) X-ray 구조는 111건이며, 아래 기준을 순서대로 적용�
 | experiment/00_data_collection/structure_selection.csv | BRAF X-ray 구조 111건과 선별 기준 통과 여부 |
 | experiment/00_data_collection/selection_summary.json | 1~2절에 인용할 확정 수치 |
 | experiment/02_model_training/deeppurpose_failure.json | 미채택 모델의 실패 수치 (4절) |
+| experiment/06_generation/generative_metrics.json | 생성 표준 지표 (5.9절) |
+| experiment/06_generation/reinvent_docking_comparison.json | 생성물 재도킹 비교와 검정 (5.10절) |
 | experiment/counts.csv | 단계별 후보 수 (stage, n, type). type=sequential / parallel 구분 |
 | experiment/metrics.csv | 모델 성능 지표 (ROC-AUC, 학습 데이터 구성, 도킹 범위 등). 본문 수치는 여기서만 인용 |
 | experiment/audit.csv | 후보별 단계 통과/탈락/이유 (ID 역추적) |
@@ -116,6 +118,10 @@ BRAF(P15056) X-ray 구조는 111건이며, 아래 기준을 순서대로 적용�
 | 13 | experiment/06_generation/evaluate_generated.py | generated_admet_evaluated.csv, fig11, fig12 |
 | 13b | experiment/06_generation/reinvent/run_mol2mol.py (REINVENT_PRIOR_BASE 필요) | generated_reinvent.csv |
 | 13c | experiment/06_generation/evaluate_reinvent.py | reinvent_admet_evaluated.csv, fig13 |
+| 13d | experiment/06_generation/generative_metrics.py | generative_metrics.csv/json, fig14 |
+| 13e | experiment/06_generation/prepare_reinvent_docking.py | reinvent_ligands.sdf, run_gnina_reinvent.sh |
+| 13f | wsl -d Ubuntu -- bash .../docking/run_gnina_reinvent.sh | reinvent_docked.sdf |
+| 13g | experiment/06_generation/analyze_reinvent_docking.py | reinvent_docking_comparison.json, fig15 |
 | 14 | experiment/generate_audit.py | audit.csv |
 | 15 | experiment/plot_funnel.py | counts.csv, fig10 |
 | 16 | experiment/generate_metrics.py | metrics.csv |
@@ -168,13 +174,13 @@ GPU 없이 REINVENT를 실행했다. README의 "if no GPU is installed in your c
 2. 타겟 단백질 (0.5쪽): 구조 선별 기준 표(111건 → 3OG7), 승인약 공결정 2건 비교, 표면 변이 한계.
 3. 파이프라인 (1쪽): counts.csv의 sequential 표와 parallel 표를 각각 작성. fig10 삽입.
 4. 모델 선정 (1쪽): 모델 9종 표(REINVENT 포함, DeepPurpose는 미채택으로 표기). CPU+Docker 제약. 실패 기록. fig_deeppurpose_failure.png 삽입.
-5. 실험 결과 (4쪽): 그림 중심, 각 절 5줄 이내.
+5. 실험 결과 (5쪽): 그림 중심, 각 절 5줄 이내. 5.9 생성 지표, 5.10 생성물 재도킹.
 6. 최종 후보 (1.5쪽): final_candidates.csv에서 직접 읽은 ID·예측값을 **하나의 표**로 만든다.
    ID당 항목을 줄줄이 나열하지 않는다(분량이 늘고 읽기 어렵다). SMILES 열은 넣지 않고
    구조는 fig08로 보인다. 종합 점수·가중치를 쓰지 않았으므로 가중치를 언급하지 않는다.
 7. 결론 (0.5쪽): 한계(실험 검증 부재). 예측은 실험 증명이 아님.
 
-### 삽입할 그림 (아래 17장만. 이 목록에 없는 파일은 넣지 않는다)
+### 삽입할 그림 (아래 19장만. 이 목록에 없는 파일은 넣지 않는다)
 
 | 절 | 파일 | width |
 |---|---|---|
@@ -188,6 +194,8 @@ GPU 없이 REINVENT를 실행했다. README의 "if no GPU is installed in your c
 | 5.6 | fig07_docking_results.png | 14 |
 | 5.7 | fig11_generated_molecules.png, fig12_novel_generated.png | 14, 13 |
 | 5.8 | fig13_reinvent_vs_selfies.png | 16.6 |
+| 5.9 | fig14_generative_metrics.png | 16.6 |
+| 5.10 | fig15_reinvent_docking.png | 16.6 |
 | 6 | fig08_candidate_structures.png, fig09_scatter_analysis.png | 16.6, 14 |
 
 fig_scaffold_highlight.png는 쓰지 않는다. fig05는 ADMET 평가 단계 상위 5개 화합물이며
@@ -195,6 +203,18 @@ fig_scaffold_highlight.png는 쓰지 않는다. fig05는 ADMET 평가 단계 상
 
 5.7은 SELFIES, 5.8은 REINVENT와 두 방법 비교로 나눈다. 비교는 metrics.csv의
 gen_cmp_* 와 gen_admet_pass_* 값을 표로 만든다.
+
+5.9는 생성 모델 표준 지표다. generative_metrics.json에서 Validity, Uniqueness,
+Novelty, Tanimoto, SA score를 읽어 두 방법을 한 표로 비교한다.
+Validity와 Uniqueness가 양쪽 모두 1.000인 것은 성과가 아니라 당연한 결과다.
+REINVENT는 유효한 SMILES만 출력하고, SELFIES는 디코딩이 유효성을 보장하며,
+두 경로 모두 중복 제거를 이미 거쳤다. 이 점을 밝히고, 변별력이 있는 지표는
+Novelty, Tanimoto, SA score 세 가지임을 쓴다.
+
+5.10은 연구 질문 "ChEMBL에서 찾은 물질보다 REINVENT 생성 물질의 예측 성능이
+개선되었는가?"에 답하는 절이다. reinvent_docking_comparison.json의 verdict와
+tests를 근거로 쓴다. 평균 차이가 작고 p가 0.05를 넘으면 "개선됐다"고 쓰지 않는다.
+평균은 동등하되 상위 꼬리에서만 기존 최고치를 넘었다는 점을 구분해 서술한다.
 
 ## 중단 조건
 - experiment/ 하위 CSV가 없으면 중단

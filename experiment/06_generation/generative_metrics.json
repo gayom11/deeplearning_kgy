@@ -1,0 +1,36 @@
+{
+ "methods": [
+  {
+   "method": "REINVENT Mol2Mol",
+   "generated_raw": 1127,
+   "validity": 1.0,
+   "valid_n": 1127,
+   "uniqueness": 1.0,
+   "unique_n": 1127,
+   "novelty": 0.9707,
+   "novel_n": 1094,
+   "tanimoto_mean": 0.715,
+   "tanimoto_median": 0.72,
+   "sa_mean": 3.131,
+   "sa_median": 3.084,
+   "sa_le_4_5_frac": 0.9956
+  },
+  {
+   "method": "SELFIES 무작위 변이",
+   "generated_raw": 778,
+   "validity": 1.0,
+   "valid_n": 778,
+   "uniqueness": 1.0,
+   "unique_n": 778,
+   "novelty": 0.9987,
+   "novel_n": 777,
+   "tanimoto_mean": 0.172,
+   "tanimoto_median": 0.144,
+   "sa_mean": 4.473,
+   "sa_median": 4.549,
+   "sa_le_4_5_frac": 0.4871
+  }
+ ],
+ "seed_sa_mean": 2.959,
+ "note": "Novelty 기준 집합 = 탐색 라이브러리 + BRAF 학습셋 + 출발 시드. Tanimoto는 Morgan r=2, 2048bit."
+}

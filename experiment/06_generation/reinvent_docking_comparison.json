@@ -1,0 +1,50 @@
+{
+ "groups": [
+  {
+   "label": "REINVENT 생성물 상위 100",
+   "n": 100,
+   "mean": 7.227,
+   "median": 7.243,
+   "max": 8.033,
+   "p90": 7.646,
+   "frac_ge_5": 1.0
+  },
+  {
+   "label": "최종 후보 10 (ChEMBL)",
+   "n": 10,
+   "mean": 7.209,
+   "median": 7.164,
+   "max": 7.505,
+   "p90": 7.409,
+   "frac_ge_5": 1.0
+  },
+  {
+   "label": "ChEMBL 도킹 전체",
+   "n": 300,
+   "mean": 6.668,
+   "median": 6.683,
+   "max": 7.963,
+   "p90": 7.44,
+   "frac_ge_5": 0.9933
+  }
+ ],
+ "verdict": "최종 후보 10개와 비교하면 평균 차이는 +0.017에 그치고 Mann-Whitney U 검정에서 p = 0.783로 유의하지 않다. 평균만 보면 두 집단은 사실상 동등하다. 다만 분포의 위쪽이 다르다. 생성물 최고값은 8.03로 최종 후보 최고값 7.5를 넘고, 최종 후보 최고값을 웃도는 생성물이 25개 나왔다. 선별 이전 ChEMBL 전체와 비교하면 평균이 +0.559 높고 p = 1.8e-15로 유의하다. 정리하면, 생성은 선별을 통과한 수준의 물질을 다시 만들어내되 평균을 끌어올리지는 못했고, 상위 꼬리에서만 기존 최고치를 넘어섰다.",
+ "tests": {
+  "vs_final_candidates": {
+   "p_value": 0.7829,
+   "mean_diff": 0.017,
+   "significant": false
+  },
+  "vs_chembl_all": {
+   "p_value": 1.842e-15,
+   "mean_diff": 0.559,
+   "significant": true
+  },
+  "rv_max": 8.03,
+  "final_max": 7.5,
+  "chembl_max": 7.96,
+  "n_above_final_max": 25,
+  "n_above_chembl_max": 2
+ },
+ "note": "CNN affinity는 높을수록 좋다. 분자마다 num_modes=3 포즈 중 최고 포즈 1개만 사용했다. 수용체·autobox·exhaustiveness·seed를 1차 도킹과 동일하게 두었다."
+}

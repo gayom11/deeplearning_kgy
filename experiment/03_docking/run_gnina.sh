@@ -8,7 +8,7 @@ cd "$WORK_DIR"
 echo "=== GNINA Docking ==="
 echo "Receptor: rec.pdb"
 echo "Ligands: ligands.sdf (300 compounds)"
-echo "Autobox: crystal_ligand.pdb (Erlotinib binding site)"
+echo "Autobox: crystal_ligand.pdb (Vemurafenib binding site, PDB 3OG7)"
 echo ""
 
 # GNINA 도킹 실행
