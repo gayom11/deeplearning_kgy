@@ -1,0 +1,16 @@
+{
+ "model": "MPNN_CNN_DAVIS",
+ "n": 368,
+ "pearson_r": -0.01,
+ "spearman_rho": 0.02,
+ "r2_identity": -3.1,
+ "experimental_range": [
+  5.0,
+  10.7
+ ],
+ "predicted_range": [
+  1.14,
+  22.33
+ ],
+ "verdict": "사용하지 않음. 실측과 상관이 사실상 없어 GNINA 도킹으로 대체했다."
+}

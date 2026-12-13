@@ -87,6 +87,7 @@ BRAF(P15056) X-ray 구조는 111건이며, 아래 기준을 순서대로 적용�
 | experiment/00_data_collection/target_selection.csv | 질병별 연관 타겟 순위. 하위유형 선택 근거 |
 | experiment/00_data_collection/structure_selection.csv | BRAF X-ray 구조 111건과 선별 기준 통과 여부 |
 | experiment/00_data_collection/selection_summary.json | 1~2절에 인용할 확정 수치 |
+| experiment/02_model_training/deeppurpose_failure.json | 미채택 모델의 실패 수치 (4절) |
 | experiment/counts.csv | 단계별 후보 수 (stage, n, type). type=sequential / parallel 구분 |
 | experiment/metrics.csv | 모델 성능 지표 (ROC-AUC, 학습 데이터 구성, 도킹 범위 등). 본문 수치는 여기서만 인용 |
 | experiment/audit.csv | 후보별 단계 통과/탈락/이유 (ID 역추적) |
@@ -100,6 +101,7 @@ BRAF(P15056) X-ray 구조는 111건이며, 아래 기준을 순서대로 적용�
 |------|----------|--------|
 | 0 | experiment/00_data_collection/select_target_and_structure.py | target_selection.csv, structure_selection.csv, selection_summary.json |
 | 1 | experiment/00_data_collection/fetch_braf_training.py | braf_training_data.csv |
+| 1b | experiment/02_model_training/deeppurpose_dta_attempt.py (별도 conda 환경) | deeppurpose_predictions.csv, deeppurpose_failure.json, fig_deeppurpose_failure.png |
 | 2 | experiment/00_data_collection/fetch_screening_library.py | screening_library.csv |
 | 3 | experiment/01_preprocessing/preprocess.py | training_filtered.csv, screening_filtered.csv, fig01 |
 | 4 | experiment/01_preprocessing/scaffold_select.py | screening_scaffold_selected.csv, fig01b |
@@ -119,7 +121,9 @@ BRAF(P15056) X-ray 구조는 111건이며, 아래 기준을 순서대로 적용�
 | 16 | experiment/generate_metrics.py | metrics.csv |
 | 17 | skill/screening-report/scripts/md_to_docx.py (report.md → docx 변환) | report/final.docx |
 
-## 모델 8종 (각 모델의 결과를 하나의 점수로 임의 통합하지 않는다)
+## 모델 9종 (각 모델의 결과를 하나의 점수로 임의 통합하지 않는다)
+
+표의 DeepPurpose는 시도했으나 채택하지 않은 모델이다. 최종 후보 선정에는 쓰이지 않았고, 판정 기준 열에 그 사실을 적는다.
 | 모델 | 유형 | 입력 | 출력 | 판정 기준 |
 |------|------|------|------|------------|
 | RDKit | 규칙 기반 | SMILES | Ro5 위반 수, scaffold | 위반 ≤ 1 |
@@ -127,6 +131,7 @@ BRAF(P15056) X-ray 구조는 111건이며, 아래 기준을 순서대로 적용�
 | Solubility MLP | 회귀 (MLP) | 6개 기술자 | 예측 logS | logS ≥ -4 |
 | pIC50 회귀 | GradientBoosting + Morgan FP (Chemprop MPNN 대체) | SMILES → 2048bit FP | 예측 pIC50 | pIC50 ≥ 6.0 |
 | GNINA | CNN 도킹 (Docker) | SMILES + PDB | CNN affinity, Vina | CNN > 5.0 |
+| DeepPurpose (MPNN_CNN_DAVIS) | 사전학습 DTA 모델 | SMILES + 단백질 서열 | 결합 친화도 | **미채택** — 실측과 무상관 |
 | ADMET-AI | Chemprop 앙상블 | SMILES | 16속성 확률 | HIA ≥ 0.5, AMES ≤ 0.5 |
 | SELFIES | 문법 기반 생성 (학습 불요) | 최종 후보 10개 시드 | 신규 분자 | MW 200~520, Ro5 위반 ≤ 1, PAINS 제거 |
 | REINVENT 4.9.34 | Mol2Mol Transformer 생성 (사전학습 prior, CPU) | 최종 후보 10개 시드 (탈염) | 신규 분자 + 시드 대비 Tanimoto + NLL | SELFIES와 동일 필터 |
@@ -138,7 +143,15 @@ ChemBERTa는 미세조정하지 않고 CLS 토큰 임베딩만 추출해 RandomF
 experiment/05_final_candidates/select_final.py 참조.
 
 ## 시도와 실패 (보고서에 반드시 포함)
-1. DeepDTA(DeepPurpose MPNN_CNN_DAVIS) 시도 → 실험값과 상관계수 r≈0.03, 사실상 무효하여 GNINA로 대체.
+1. DeepDTA(DeepPurpose MPNN_CNN_DAVIS) 시도 → 실측 pChEMBL과 상관이 없어 GNINA 도킹으로 대체.
+   재현 결과(experiment/02_model_training/deeppurpose_failure.json, n=368 층화 표본):
+   Pearson r = -0.010, Spearman rho = 0.020, 항등 기준 R² = -3.10.
+   예측 범위가 1.14~22.33으로 실측 범위(5.00~10.70)를 벗어나며, pKd 15를 넘는 값이 2건 나왔다.
+   DAVIS 사전학습 모델은 키나제-억제제 쌍 전반으로 학습되어 있어, 타겟을 BRAF 하나로 고정하고
+   화합물 순위를 매기는 용도로는 전이되지 않았다. 그림 fig_deeppurpose_failure.png 참조.
+   설치 자체도 걸림돌이었다. pip install DeepPurpose만으로는 import되지 않아
+   rdkit, six, pandas-flavor, descriptastorus를 따로 넣어야 했고, 시스템 Python을 오염시키지
+   않도록 별도 conda 환경(python 3.11)에 격리했다.
 2. ChemBERTa 회귀(pChEMBL 연속값 예측) 시도 → CV R²=-18.2, 이진 분류로 전환하여 ROC-AUC 달성.
 3. ChEMBL 2,897,819개 전체 처리 시도 → CPU 환경에서 임베딩 추출 수일 소요 예상, drug-like 50,000개 샘플링으로 대응.
 4. SELFIES 생성 분자 ADMET 재평가 → ADMET 점수가 시드 대비 전반적으로 낮음. 랜덤 돌연변이의 약물 적합성 한계 확인. experiment/05_final_candidates/generated_admet_evaluated.csv 참조.
@@ -154,18 +167,19 @@ GPU 없이 REINVENT를 실행했다. README의 "if no GPU is installed in your c
 1. 서론 (0.5쪽): 질병·타겟 근거 URL 표, 하위유형으로 좁힌 이유, 기존 BRAF 억제제 표.
 2. 타겟 단백질 (0.5쪽): 구조 선별 기준 표(111건 → 3OG7), 승인약 공결정 2건 비교, 표면 변이 한계.
 3. 파이프라인 (1쪽): counts.csv의 sequential 표와 parallel 표를 각각 작성. fig10 삽입.
-4. 모델 선정 (1쪽): 모델 8종 표(REINVENT 포함). CPU+Docker 제약. 실패 기록.
+4. 모델 선정 (1쪽): 모델 9종 표(REINVENT 포함, DeepPurpose는 미채택으로 표기). CPU+Docker 제약. 실패 기록. fig_deeppurpose_failure.png 삽입.
 5. 실험 결과 (4쪽): 그림 중심, 각 절 5줄 이내.
 6. 최종 후보 (1.5쪽): final_candidates.csv에서 직접 읽은 ID·예측값을 **하나의 표**로 만든다.
    ID당 항목을 줄줄이 나열하지 않는다(분량이 늘고 읽기 어렵다). SMILES 열은 넣지 않고
    구조는 fig08로 보인다. 종합 점수·가중치를 쓰지 않았으므로 가중치를 언급하지 않는다.
 7. 결론 (0.5쪽): 한계(실험 검증 부재). 예측은 실험 증명이 아님.
 
-### 삽입할 그림 (아래 16장만. 이 목록에 없는 파일은 넣지 않는다)
+### 삽입할 그림 (아래 17장만. 이 목록에 없는 파일은 넣지 않는다)
 
 | 절 | 파일 | width |
 |---|---|---|
 | 3 | fig10_pipeline_funnel.png | 14 |
+| 4 | fig_deeppurpose_failure.png | 16.6 |
 | 5.1 | fig01_preprocessing.png, fig01b_scaffold_selection.png | 14 |
 | 5.2 | fig02_chemberta_training.png | 14 |
 | 5.3 | fig03_screening_results.png | 14 |
