@@ -308,7 +308,11 @@ def lint_instructions(md_path):
 # 알 수 없어 매번 넘겼다. Word COM으로 직접 센다. Word나 pywin32가 없으면
 # 세지 못하므로 경고만 남기고 넘어간다.
 # ---------------------------------------------------------------------------
-MAX_PAGES = 20
+# 20쪽은 목표이지 통과 조건이 아니다. 조금 넘었다고 변환을 막으면 내용을
+# 복원할 때마다 다시 쓰게 되어 끝나지 않는다. 20쪽을 넘으면 알리기만 하고,
+# 24쪽을 넘을 때만 멈춘다.
+SOFT_PAGES = 20
+HARD_PAGES = 24
 
 
 def count_pages(docx_path):
@@ -358,16 +362,19 @@ if __name__ == "__main__":
 
     pages = count_pages(sys.argv[2])
     if pages is None:
-        print("쪽수를 세지 못했습니다. Word로 열어 20쪽 이하인지 확인하십시오.")
-    elif pages > MAX_PAGES:
-        print(f"\n쪽수 {pages}쪽. 상한 {MAX_PAGES}쪽을 넘었습니다.")
-        print("본문을 줄이고 다시 변환하십시오. 줄이는 순서는 아래와 같습니다.")
+        print(f"쪽수를 세지 못했습니다. Word로 열어 {HARD_PAGES}쪽 이하인지 확인하십시오.")
+    elif pages > HARD_PAGES:
+        print(f"\n쪽수 {pages}쪽. {HARD_PAGES}쪽을 넘어 변환을 중단했습니다.")
+        print("줄이는 순서는 아래와 같습니다.")
         print("  1. 여러 절에 같은 사실이 들어간 곳을 한 절로 모은다.")
         print("  2. 그림 앞뒤의 같은 설명을 한 번만 남긴다.")
         print("  3. 표로 보인 수치를 본문에서 다시 읊지 않는다.")
         print("실험 결과, 모델 선정 근거, 분석, 한계는 지우지 않습니다.")
         os.remove(sys.argv[2])
-        print(f"{sys.argv[2]}를 지웠습니다. 상한을 넘긴 파일은 남기지 않습니다.")
+        print(f"{sys.argv[2]}를 지웠습니다.")
         sys.exit(1)
+    elif pages > SOFT_PAGES:
+        print(f"쪽수 {pages}쪽. 목표 {SOFT_PAGES}쪽보다 길지만 그대로 저장했습니다.")
+        print("내용을 지우면서까지 줄이지 않아도 됩니다. 이대로 끝내도 됩니다.")
     else:
-        print(f"쪽수 {pages}쪽 (상한 {MAX_PAGES}쪽)")
+        print(f"쪽수 {pages}쪽 (목표 {SOFT_PAGES}쪽 이내)")
