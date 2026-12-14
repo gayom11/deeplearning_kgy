@@ -341,9 +341,51 @@ def count_pages(docx_path):
             except Exception:
                 pass
 
+
+# ---------------------------------------------------------------------------
+# 실험 데이터 보호
+#
+# 보고서를 쓰던 에이전트가 final_candidates.csv의 열 이름과 ID 대소문자를
+# 바꾸려 한 적이 있다. 보고서 본문의 표기를 데이터에까지 적용하려 한 것이다.
+# 원본이 바뀌면 보고서 수치의 근거가 사라지고, 읽어 들이는 스크립트가 깨진다.
+# 변환 전에 핵심 파일이 그대로인지 본다.
+# ---------------------------------------------------------------------------
+DATA_GUARD = [
+    ("experiment/05_final_candidates/final_candidates.csv",
+     "molecule_chembl_id,canonical_smiles"),
+    ("experiment/metrics.csv", "key,value,note"),
+    ("experiment/counts.csv", "stage,n,type"),
+]
+
+
+def check_data_untouched(repo_root):
+    """실험 데이터의 머리글이 그대로인지 본다. 어긋난 파일 목록을 돌려준다."""
+    broken = []
+    for rel, expect in DATA_GUARD:
+        path = os.path.join(repo_root, rel)
+        if not os.path.exists(path):
+            broken.append((rel, "파일이 없다"))
+            continue
+        with open(path, encoding="utf-8-sig") as fh:
+            head = fh.readline().strip()
+        if not head.startswith(expect):
+            broken.append((rel, f"머리글이 바뀌었다: {head[:60]}"))
+    return broken
+
 if __name__ == "__main__":
     if len(sys.argv) != 3:
         raise SystemExit("사용: python md_to_docx.py report/report.md report/report.docx")
+    repo_root = os.path.dirname(os.path.dirname(os.path.dirname(
+        os.path.dirname(os.path.abspath(__file__)))))
+    broken = check_data_untouched(repo_root)
+    if broken:
+        print("변환을 중단했습니다. 실험 데이터가 바뀌었습니다.\n")
+        for rel, why in broken:
+            print(f"  {rel}\n    {why}")
+        print("\n실험 데이터는 고치지 않습니다. 아래로 되돌리고 다시 실행하십시오.")
+        print("  git checkout -- experiment/")
+        sys.exit(1)
+
     problems = lint_instructions(sys.argv[1])
     if problems and "--skip-lint" not in sys.argv:
         print("변환을 중단했습니다. 본문에 보고서에 들어가면 안 되는 문장이 있습니다.\n")
