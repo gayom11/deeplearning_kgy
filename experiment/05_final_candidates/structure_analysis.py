@@ -16,6 +16,7 @@ Step 5-2: 최종 후보 상위 3개의 구조 분석
   ../figures/fig16_structure_comparison.png
 """
 import json
+import io
 import os
 import sys
 
@@ -254,6 +255,45 @@ def main():
     print(f"\n저장: {OUT_JSON}\n      {OUT_CSV}")
 
 
+
+def draw_grid(mols, legends, out_path, ncols, panel=(4.2, 3.6)):
+    """분자 격자를 matplotlib로 그린다.
+
+    RDKit MolsToGridImage는 범례 자리를 한 줄 높이로만 잡는다. 줄바꿈이 든
+    범례를 넘기면 둘째 줄이 아래 칸 분자 위로 흘러넘쳐 글자가 겹친다.
+    분자는 RDKit으로 그리고 글자는 축 바깥에 따로 두어 간격을 직접 잡는다.
+    """
+    import math
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from rdkit.Chem.Draw import rdMolDraw2D
+    from PIL import Image
+
+    nrows = math.ceil(len(mols) / ncols)
+    fig, axes = plt.subplots(nrows, ncols,
+                             figsize=(panel[0] * ncols, panel[1] * nrows))
+    axes = [axes] if nrows * ncols == 1 else list(axes.ravel())
+
+    for ax, mol, legend in zip(axes, mols, legends):
+        drawer = rdMolDraw2D.MolDraw2DCairo(520, 420)
+        drawer.drawOptions().clearBackground = False
+        rdMolDraw2D.PrepareAndDrawMolecule(drawer, mol)
+        drawer.FinishDrawing()
+        ax.imshow(Image.open(io.BytesIO(drawer.GetDrawingText())))
+        ax.axis("off")
+        # 글자는 축 아래 바깥에 둔다. 분자 그림과 겹칠 자리가 없다.
+        ax.text(0.5, -0.06, legend, transform=ax.transAxes,
+                ha="center", va="top", fontsize=10, linespacing=1.5)
+
+    for ax in axes[len(mols):]:
+        ax.axis("off")
+
+    # 줄 간격을 넉넉히 둬 아랫줄 분자가 윗줄 글자에 닿지 않게 한다.
+    fig.subplots_adjust(hspace=0.42 if nrows > 1 else 0.1, wspace=0.05)
+    fig.savefig(out_path, dpi=150, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
 def make_figure(mols, legends, ref_mols):
     """후보 3개와 승인약 3종을 나란히 그려 구조 차이를 눈으로 보이게 한다."""
     os.makedirs(FIG_DIR, exist_ok=True)
@@ -263,14 +303,8 @@ def make_figure(mols, legends, ref_mols):
     for m in all_mols:
         AllChem.Compute2DCoords(m)
 
-    img = Draw.MolsToGridImage(all_mols, molsPerRow=3, subImgSize=(420, 330),
-                               legends=all_legends, useSVG=False)
     out = os.path.join(FIG_DIR, "fig16_structure_comparison.png")
-    data = img.data if hasattr(img, "data") else img
-    if isinstance(data, bytes):
-        open(out, "wb").write(data)
-    else:
-        img.save(out)
+    draw_grid(all_mols, all_legends, out, ncols=3)
     print(f"      {out}")
 
 

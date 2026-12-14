@@ -24,7 +24,7 @@ description: BRAF V600E 타겟 피부 흑색종 virtual screening 보고서 작�
 
 | 쓰지 말 것 | 쓸 것 | 이유 |
 |---|---|---|
-| `피부 흑색종 환자 약 50%에서 BRAF V600E 발견` | `피부 흑색종의 약 50%에서 BRAF 변이가 보고되며, 그중 대부분이 V600E다` | BRAF 전체 변이 빈도와 V600E 빈도는 다르다. 출처를 밝히고, 확인한 수치가 없으면 단정하지 않는다 |
+| `피부 흑색종 환자 약 50%에서 BRAF V600E 발견` | `피부 흑색종의 약 50%에서 BRAF 변이가 보고되며, 그중 대부분이 V600E다` | BRAF 전체 변이 빈도와 V600E 빈도는 다르다. 본문과 표 어디에서도 50%를 V600E 단독 빈도로 쓰지 않는다 |
 | `ChemBERTa 학습` / `ChemBERTa 분류 모델` | `ChemBERTa 임베딩 기반 RandomForest 학습` | ChemBERTa는 동결해 임베딩만 뽑았고 미세조정하지 않았다 |
 | `CNN > 5.0` | `CNNaffinity > 5.0` | CNN은 모델 종류, CNNaffinity가 지표명 |
 | `Validity 100%` (성과처럼) | `유효성 검사와 중복 제거를 거친 뒤의 값이므로 1.000이 되는 것이 당연하다` | 전처리 이후 지표임을 밝히지 않으면 성과로 읽힌다 |
@@ -33,6 +33,7 @@ description: BRAF V600E 타겟 피부 흑색종 virtual screening 보고서 작�
 | `원인은 ~이다` / `직접적 원인은` | `~이 영향을 미쳤을 가능성이 있다` | 실험으로 확인하지 않은 인과를 단정하지 않는다 |
 | `시드의 간독성에서 자유로웠다` | `시드보다 낮은 간독성 위험 예측값을 보였다` | 값의 비교이지 인과가 아니다 |
 | `모든 수치는 예측값이다` | `후보물질의 약효 및 ADMET 관련 평가 결과는 계산 기반 예측값이다` | 실측 pChEMBL과 화합물 개수는 예측이 아니다 |
+| `Vina score 범위는 -11.82~-9.50` | `Vina score 범위는 -11.82~0.28, 평균 -8.49 (kcal/mol)` | 최댓값을 지어내지 않는다. 양수 1건은 결합에 불리한 포즈이며 이것도 밝힌다 |
 | `수소결합을 형성한다` | `수소결합 공여체 N개, 수용체 N개로 상호작용 가능성이 있다` | 포즈별 상호작용을 분석하지 않았다 |
 
 ## 같은 사실은 한 절에서만 쓴다
@@ -92,8 +93,12 @@ hERG ≤ 0.5 같은 선별 기준이 있었던 것처럼 쓰지 않는다.
 | DeepPurpose 실패 분석 | 4절 | 수치(r=-0.010, n=368)와 원인, 설치 장벽까지 |
 | 최종 후보 구조 분석 | 6절 | 골격·작용기·HBD/HBA·승인약 유사도. 실제 구조 데이터 기반 |
 | REINVENT vs SELFIES 균형 비교 | 5.8~5.10, 7절 | 어느 한쪽을 우월하다고 쓰지 않는다 |
-| REINVENT의 높은 DILI | 5.8절, 7절 | 0.956을 빠뜨리지 않는다. 유리한 지표만 고르지 않는다 |
+| REINVENT의 높은 DILI | 5.8절, 7절 | 0.956을 반드시 싣는다 |
 | 예측의 한계와 실험 검증 필요성 | 7절 | 모든 수치가 예측값이며 실험으로 확인하지 않았음을 명시 |
+| 생성 모델 HIA·AMES 통과 수와 통과율 | 5.8절 | REINVENT 827/998(82.9%), SELFIES 286/778(36.8%) |
+| ChemBERTa 회귀 실패와 분류 전환 | 4절 | CV R² = -18.2 → 이진 분류로 바꿔 ROC-AUC 0.913 |
+| 5만 개 샘플링 근거 | 3절 또는 4절 | ChEMBL 전체 290만 건은 CPU로 임베딩 추출에 수일 걸려 drug-like 5만 개를 뽑았다 |
+| 학습 데이터가 V600E와 야생형을 구분하지 않았다는 한계 | 7절 | 최종 후보를 V600E 선택적 억제제라고 부르지 않는다 |
 | 참고문헌 | 마지막 절 | 아래 형식 |
 
 ※ 이 표의 항목은 분량을 이유로 줄이지 않는다.
@@ -102,14 +107,55 @@ hERG ≤ 0.5 같은 선별 기준이 있었던 것처럼 쓰지 않는다.
 
 본문 뒤에 `## 참고문헌` 절을 두고 아래를 정리한다. 번호를 매긴 목록으로 쓴다.
 
-| 구분 | 적을 것 |
-|---|---|
-| 데이터 | ChEMBL 37 (BRAF 타겟 CHEMBL5145), RCSB PDB 3OG7, Open Targets Platform |
-| 모델 | ChemBERTa (DeepChem), ADMET-AI, Chemprop, GNINA, REINVENT 4.9.34, RDKit |
-| 지표 | Bemis-Murcko scaffold, SA score (Ertl & Schuffenhauer), Lipinski Ro5 |
+아래 서지사항을 그대로 쓴다. 저자·연도·학술지를 바꾸거나 지어내지 않는다.
+확인하지 않은 항목을 새로 추가하지 않는다.
 
-각 항목에 접근 URL과 조회일(2026-12-13)을 적는다. 논문 제목을 지어내지 않는다.
-확실하지 않은 서지사항은 URL과 도구명까지만 적는다.
+**데이터** (접근 URL과 조회일 2026-12-13을 적는다)
+
+1. ChEMBL 37, BRAF 타겟 CHEMBL5145.
+   https://www.ebi.ac.uk/chembl/target_report_card/CHEMBL5145/
+2. RCSB PDB 3OG7. https://www.rcsb.org/structure/3OG7
+3. Open Targets Platform. https://platform.opentargets.org/
+
+**이 과제에서 실제로 쓴 모델**
+
+4. Chithrananda, S., Grand, G., & Ramsundar, B. (2020). ChemBERTa:
+   Large-Scale Self-Supervised Pretraining for Molecular Property Prediction.
+   arXiv:2010.09885. 체크포인트: seyonec/ChemBERTa-zinc-base-v1
+   (ZINC 10만 SMILES로 사전학습한 RoBERTa).
+   https://huggingface.co/seyonec/ChemBERTa-zinc-base-v1
+5. Huang, K., Fu, T., Glass, L. M., Zitnik, M., Xiao, C., & Sun, J. (2020).
+   DeepPurpose: a deep learning library for drug-target interaction prediction.
+   Bioinformatics, 36(22-23), 5545-5547. 사용 모델: MPNN_CNN_DAVIS (미채택).
+6. Krenn, M., Häse, F., Nigam, A., Friederich, P., & Aspuru-Guzik, A. (2020).
+   Self-referencing embedded strings (SELFIES): A 100% robust molecular string
+   representation. Machine Learning: Science and Technology, 1(4), 045024.
+7. Loeffler, H. H., He, J., Tibo, A., Janet, J. P., Voronov, A., Mervin, L. H.,
+   & Engkvist, O. (2024). Reinvent 4: Modern AI-driven generative molecule
+   design. Journal of Cheminformatics, 16, 20. 버전 4.9.34, Mol2Mol 사용.
+8. ADMET-AI. https://admet-ai.github.io/  (Chemprop 앙상블 기반)
+9. Chemprop. https://github.com/chemprop/chemprop
+10. GNINA. https://github.com/gnina/gnina
+11. RDKit. https://www.rdkit.org/
+
+**지표**
+
+12. Bemis, G. W., & Murcko, M. A. (1996). The properties of known drugs. 1.
+    Molecular frameworks. Journal of Medicinal Chemistry, 39(15), 2887-2893.
+13. Ertl, P., & Schuffenhauer, A. (2009). Estimation of synthetic accessibility
+    score of drug-like molecules based on molecular complexity and fragment
+    contributions. Journal of Cheminformatics, 1, 8.
+14. Lipinski, C. A., Lombardo, F., Dominy, B. W., & Feeney, P. J. (1997).
+    Experimental and computational approaches to estimate solubility and
+    permeability in drug discovery and development settings. Advanced Drug
+    Delivery Reviews, 23(1-3), 3-25.
+
+※ 지난 보고서는 ChemBERTa 출처로 Nature Methods 링크를 달았다. ChemBERTa
+논문이 아니다. 위 4번을 쓴다.
+
+※ ChemBERTa 사전학습 규모를 7,700만이라고 쓰지 않는다. 그 수치는 논문이 공개한
+PubChem 집합의 크기이고, 이 과제가 쓴 zinc-base-v1 체크포인트는 ZINC 10만 개로
+학습된 것이다.
 
 ## 지침 문장을 보고서에 옮기지 않는다 (가장 많이 나온 실수)
 
@@ -156,7 +202,7 @@ hERG ≤ 0.5 같은 선별 기준이 있었던 것처럼 쓰지 않는다.
 | 항목 | 내용 | 근거 URL |
 |------|------|----------|
 | 질병 | 흑색종 (melanoma, MONDO_0005105) | https://platform.opentargets.org/disease/MONDO_0005105/associations |
-| 하위유형 | 피부 흑색종 (cutaneous melanoma, MONDO_0005012). BRAF V600E 돌연변이가 환자의 ~50%에서 발견 | https://platform.opentargets.org/disease/MONDO_0005012/associations |
+| 하위유형 | 피부 흑색종 (cutaneous melanoma, MONDO_0005012). BRAF 변이가 환자의 약 50%에서 보고되며 그중 대부분이 V600E | https://platform.opentargets.org/disease/MONDO_0005012/associations |
 | 단백질·역할 | BRAF (B-Raf proto-oncogene, serine/threonine kinase). cutaneous melanoma 연관 2위 (score 0.701, 3,674개 타겟 중). RAS/MAPK 신호전달 경로에서 MAP2K1을 인산화하여 세포 증식 촉진 | https://platform.opentargets.org/target/ENSG00000157764 |
 | 후보 비교 | BRAF(0.701) vs CDKN2A(0.787, 1위). CDKN2A는 종양 억제 유전자로 소분자 억제제 개발 부적합. BRAF는 과활성 키나제로 직접 억제 가능하며 FDA 승인약 3종 존재 → BRAF 선정 | Open Targets 동일 |
 | 조절 방향 | BRAF V600E 키나제 억제 — Vemurafenib(PLX4032)은 BRAF V600E를 선택적으로 억제하여 MAPK 신호전달 차단 → 종양 성장 억제 | https://www.cancer.gov/publications/dictionaries/cancer-drug/def/vemurafenib |
@@ -180,8 +226,8 @@ BAP1(0.816)이 들어 있으나, cutaneous melanoma 상위 12위에는 둘 다 �
 하나의 타겟을 억제해 치료 효과를 기대하려면 그 타겟이 구동 유전자인 집단으로 좁혀야
 하므로, BRAF V600E가 주된 구동 변이인 피부 흑색종으로 범위를 정했다.
 
-여기에 더해 피부 흑색종은 (1) BRAF V600E가 환자의 약 50%에서 발견되어 대상 환자군이
-크고, (2) FDA 승인 BRAF V600E 억제제가 3종 존재해 이 타겟이 소분자로 조절 가능함이
+여기에 더해 피부 흑색종은 (1) BRAF 변이가 환자의 약 50%에서 보고되고 그중 대부분이
+V600E여서 대상 환자군이 크고, (2) FDA 승인 BRAF V600E 억제제가 3종 존재해 이 타겟이 소분자로 조절 가능함이
 이미 입증되어 있으며, (3) ChEMBL에 IC50 11,017건이 축적되어 활성 분류 모델을 학습할
 라벨 데이터를 확보할 수 있다. 세 번째는 이 과제의 파이프라인이 성립하기 위한 조건이다.
 
@@ -206,10 +252,14 @@ BRAF(P15056) X-ray 구조는 111건이며, 아래 기준을 순서대로 적용�
 잡았다(`--autobox_ligand crystal_ligand.pdb --autobox_add 4`). 승인약이 실제로
 결합해 있던 자리를 그대로 쓰므로 포켓 설정에 임의성이 없다.
 
-한계도 함께 쓴다: 3OG7은 결정화를 위해 표면 잔기 16곳이 치환된 구성이며
-(I544A, I551K, Q562R 등), 그래서 PDB의 mutation 주석에는 V600E가 아니라 이들이
-기록되어 있다. 제목에만 V600E가 명시된다. 활성 부위는 영향을 받지 않으나,
-구조 기반 예측의 전제로 언급한다.
+※ 아래 한계를 반드시 쓴다.
+3OG7은 결정화를 위해 표면 잔기 16곳이 치환된 구성이며(I544A, I551K, Q562R 등),
+그래서 PDB의 mutation 주석에는 V600E가 아니라 이들이 기록되어 있다. 제목에만
+V600E가 명시된다.
+
+※ 치환 위치가 활성 부위 밖이라는 사실까지만 쓴다. 이 과제에서 치환이 도킹
+결과에 영향을 주는지 따로 확인하지 않았으므로 "활성 부위는 영향을 받지 않는다"고
+단정하지 않는다. "영향을 평가하지 않았다"가 정확한 서술이다.
 
 참고 1: BRAF V600E 돌연변이 자체가 약물 타겟이므로 야생형이 아닌 mutant 구조(3OG7)를 도킹에 사용한다.
 ※ 이 프로젝트의 타겟은 BRAF 하나뿐이다. 다른 단백질 이름을 본문에 등장시키지 않는다.
@@ -292,9 +342,30 @@ BRAF(P15056) X-ray 구조는 111건이며, 아래 기준을 순서대로 적용�
 
 ChemBERTa는 미세조정하지 않고 CLS 토큰 임베딩만 추출해 RandomForest에 넣는다. 따라서 활성 분류 단계는 딥러닝 표현과 전통적 기계학습 분류기의 혼합 구성이며, 보고서에 "ChemBERTa 분류 모델"이 아니라 "ChemBERTa 임베딩 + RandomForest"로 쓴다.
 
+## 생성 모델 비교표에 반드시 넣을 행
+
+평균값만으로는 몇 개가 살아남는지 알 수 없다. 통과 수와 통과율을 같이 싣는다.
+HIA_Hou >= 0.5 & AMES <= 0.5 기준이다.
+
+| 지표 | REINVENT | SELFIES |
+|---|---|---|
+| 평가 분자 수 | 998 | 778 |
+| HIA·AMES 통과 수 | 827 | 286 |
+| 통과율 | 82.9% | 36.8% |
+
 ## 최종 선정 방식 (임의 통합 금지)
 각 모델의 판정 기준을 개별적으로 적용하여, 모든 기준을 통과한 화합물만 최종 후보로 선정한다.
 experiment/05_final_candidates/select_final.py 참조.
+
+※ 학습 데이터는 ChEMBL에서 타겟 CHEMBL5145(BRAF)의 IC50만 받은 것이고, 측정이
+V600E 변이체에서 나온 것인지 야생형에서 나온 것인지 구분하지 않았다. 활성 분류
+모델은 "BRAF 저해 활성"을 배운 것이지 "V600E 선택성"을 배운 것이 아니다. 7절
+한계에 이 사실을 쓰고, 최종 후보를 V600E 선택적 억제제라고 부르지 않는다.
+도킹에 쓴 구조(3OG7)만 V600E다.
+
+※ 최종 후보 10개는 계산 기준을 모두 통과한 분자이지 검증된 후보가 아니다.
+"유망한 후보를 발굴했다"처럼 성과를 단정하는 표현 대신, 어떤 기준을 통과했는지를
+쓴다.
 
 ## 시도와 실패 (보고서에 반드시 포함)
 1. DeepDTA(DeepPurpose MPNN_CNN_DAVIS) 시도 → 실측 pChEMBL과 상관이 없어 GNINA 도킹으로 대체.
@@ -306,8 +377,14 @@ experiment/05_final_candidates/select_final.py 참조.
    설치 자체도 걸림돌이었다. pip install DeepPurpose만으로는 import되지 않아
    rdkit, six, pandas-flavor, descriptastorus를 따로 넣어야 했고, 시스템 Python을 오염시키지
    않도록 별도 conda 환경(python 3.11)에 격리했다.
-2. ChemBERTa 회귀(pChEMBL 연속값 예측) 시도 → CV R²=-18.2, 이진 분류로 전환하여 ROC-AUC 달성.
-3. ChEMBL 2,897,819개 전체 처리 시도 → CPU 환경에서 임베딩 추출 수일 소요 예상, drug-like 50,000개 샘플링으로 대응.
+2. ChemBERTa 회귀(pChEMBL 연속값 예측) 시도 → 5-fold CV R² = -18.2로 평균 예측만도
+   못했다. 활성/비활성 이진 분류로 바꿔 ROC-AUC 0.913을 얻었다. 임베딩을 고정한 채
+   얕은 분류기만 올렸으므로 연속값을 맞출 만큼의 정보가 남지 않았다고 본다.
+   ※ 이 결과는 4절에 반드시 쓴다. 분량을 이유로 빼지 않는다.
+3. ChEMBL 2,897,819개 전체 처리 시도 → GPU 없이 CPU만 쓸 수 있어 전체 임베딩 추출에
+   수일이 걸릴 것으로 보였다. drug-like 조건으로 거른 뒤 난수 시드 42로 50,000개를
+   뽑아 썼다(실제 확보 49,999개). BRAF 학습 데이터에 든 분자는 제외했다.
+   ※ 이 근거는 3절 또는 4절에 반드시 쓴다. 표본 크기를 근거 없이 정한 것처럼 보이면 안 된다.
 4. SELFIES 생성 분자 ADMET 재평가 → ADMET 점수가 시드 대비 전반적으로 낮음. 랜덤 돌연변이의 약물 적합성 한계 확인. experiment/05_final_candidates/generated_admet_evaluated.csv 참조.
 5. REINVENT 설치 시 `install.py`가 `sys.executable -m pip`가 아니라 PATH의 `pip`를 호출(install.py 66행) → conda 환경이 아닌 시스템 Python에 설치되어 torch가 2.15.0에서 2.13.0으로 교체됨. 기존 파이프라인 동작은 재확인함.
 6. REINVENT Mol2Mol이 염(salt) 형태 SMILES의 `.` 토큰을 지원하지 않아 중단 → RDKit `LargestFragmentChooser`로 시드 2개(CHEMBL280720, CHEMBL33334)를 탈염 후 해결.
@@ -381,6 +458,10 @@ REINVENT는 GPU 없이 CPU로 실행했고 1,127개 생성에 6.2분이 걸렸�
    SELFIES보다 나은 예측값을 보였으나, 간독성(DILI 0.956 대 0.494)은 크게 높았다.
    유사도 기반 생성이 이러한 차이에 영향을 미쳤을 가능성이 있다. 시드인 최종 후보
    10개의 DILI 평균이 0.974였고, REINVENT 생성물은 시드와 Tanimoto 0.715로 가깝다.
+
+   ※ REINVENT의 0.956은 시드 0.974보다 낮다. "시드보다 높다"고 쓰지 않는다.
+   "시드와 비슷하게 높은 간독성 위험 예측값을 보였다"가 맞는 서술이다. 비교 대상이
+   SELFIES(0.494)일 때만 "더 높다"고 쓸 수 있고, 그때는 비교 대상을 밝힌다.
    SELFIES 생성물은 Tanimoto 0.172로 시드에서 멀고 시드보다 낮은 간독성 위험
    예측값(0.494)을 보였으나, SA score는 2.96에서 4.47로 높아졌다.
 

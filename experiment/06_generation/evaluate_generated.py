@@ -15,6 +15,7 @@ ADMET 재평가는 CPU에서 수 분 걸리므로, generated_admet_evaluated.csv
 import os
 import sys
 import argparse
+import io
 import importlib.util
 import numpy as np
 import pandas as pd
@@ -101,6 +102,46 @@ def plot_chemical_space(df, seeds, out_path):
     print(f"Figure: {out_path}")
 
 
+
+def draw_grid(mols, legends, out_path, ncols, panel=(4.2, 3.6)):
+    """분자 격자를 matplotlib로 그린다.
+
+    RDKit MolsToGridImage는 범례 자리를 한 줄 높이로만 잡는다. 줄바꿈이 든
+    범례를 넘기면 둘째 줄이 아래 칸 분자 위로 흘러넘쳐 글자가 겹친다.
+    분자는 RDKit으로 그리고 글자는 축 바깥에 따로 두어 간격을 직접 잡는다.
+    """
+    import math
+    import matplotlib
+    matplotlib.use("Agg")
+    import matplotlib.pyplot as plt
+    from rdkit.Chem.Draw import rdMolDraw2D
+    from PIL import Image
+
+    nrows = math.ceil(len(mols) / ncols)
+    fig, axes = plt.subplots(nrows, ncols,
+                             figsize=(panel[0] * ncols, panel[1] * nrows))
+    axes = [axes] if nrows * ncols == 1 else list(axes.ravel())
+
+    for ax, mol, legend in zip(axes, mols, legends):
+        drawer = rdMolDraw2D.MolDraw2DCairo(520, 420)
+        drawer.drawOptions().clearBackground = False
+        rdMolDraw2D.PrepareAndDrawMolecule(drawer, mol)
+        drawer.FinishDrawing()
+        ax.imshow(Image.open(io.BytesIO(drawer.GetDrawingText())))
+        ax.axis("off")
+        # 글자는 축 아래 바깥에 둔다. 분자 그림과 겹칠 자리가 없다.
+        ax.text(0.5, -0.06, legend, transform=ax.transAxes,
+                ha="center", va="top", fontsize=10, linespacing=1.5)
+
+    for ax in axes[len(mols):]:
+        ax.axis("off")
+
+    # 줄 간격을 넉넉히 둬 아랫줄 분자가 윗줄 글자에 닿지 않게 한다.
+    fig.subplots_adjust(hspace=0.42 if nrows > 1 else 0.1, wspace=0.05)
+    fig.savefig(out_path, dpi=150, bbox_inches="tight", facecolor="white")
+    plt.close(fig)
+
+
 def plot_novel_structures(df, out_path, n_show=4):
     """신규성 상위 분자 구조.
 
@@ -118,8 +159,7 @@ def plot_novel_structures(df, out_path, n_show=4):
         legends.append(f"Sim={r['max_sim_to_candidates']:.2f}\nMW={r['MW']:.0f}")
     if not mols:
         return
-    img = Draw.MolsToGridImage(mols, molsPerRow=2, subImgSize=(420, 340), legends=legends)
-    img.save(out_path)
+    draw_grid(mols, legends, out_path, ncols=2)
     print(f"Figure: {out_path}")
 
 

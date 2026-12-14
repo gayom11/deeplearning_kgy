@@ -15,6 +15,8 @@ docking_cnn_min,4.68,GNINA CNN affinity 최솟값 (pKd)
 docking_cnn_max,7.96,GNINA CNN affinity 최댓값 (pKd)
 docking_cnn_mean,6.67,GNINA CNN affinity 평균 (pKd)
 docking_vina_min,-11.82,"Vina score 최솟값 (kcal/mol, 낮을수록 강한 결합)"
+docking_vina_max,0.28,"Vina score 최댓값 (kcal/mol, 양수는 결합에 불리)"
+docking_vina_mean,-8.49,Vina score 평균 (kcal/mol)
 generated_total,778,SELFIES 생성 분자 수 (drug-like 필터 통과)
 generated_novel_ratio_pct,73,시드 대비 Tanimoto < 0.4 비율 (%)
 generated_mw_min,200.2,생성 분자 MW 최솟값

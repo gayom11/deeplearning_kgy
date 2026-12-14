@@ -86,8 +86,14 @@ def docking_metrics(rows):
         ]
     if "minimizedAffinity" in df.columns:
         v = df["minimizedAffinity"].dropna()
+        # 최솟값만 적으면 보고서가 범위를 지어내게 된다. 최댓값과 평균도 준다.
+        # Vina score는 낮을수록 강한 결합이고, 양수는 결합에 불리한 포즈다.
         rows.append(("docking_vina_min", round(float(v.min()), 2),
                      "Vina score 최솟값 (kcal/mol, 낮을수록 강한 결합)"))
+        rows.append(("docking_vina_max", round(float(v.max()), 2),
+                     "Vina score 최댓값 (kcal/mol, 양수는 결합에 불리)"))
+        rows.append(("docking_vina_mean", round(float(v.mean()), 2),
+                     "Vina score 평균 (kcal/mol)"))
 
 
 def generation_metrics(rows):
