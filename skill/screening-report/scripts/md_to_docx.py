@@ -4,8 +4,10 @@
 지원하는 문법
   # 제목        ## 절        ### 소절
   문단(빈 줄로 구분)        - 목록        1. 번호 목록
-  | 파이프 | 표 |           ![그림 캡션](경로){width=12}     (width 는 cm, 생략하면 15)
-  **굵게**   `코드`         <!-- pagebreak -->
+  | 파이프 | 표 |           ![그림 캡션](경로){width=13}     (width 는 cm, 생략하면 13)
+  **굵게**   `코드`
+  그림은 너비 14cm, 높이 8cm 안으로 자동으로 줄인다.
+  <!-- pagebreak --> 는 읽어서 버린다. 쪽을 나누면 앞 쪽 남은 자리가 버려진다.
 
 사용: python md_to_docx.py report/report.md report/report.docx
 이미지 경로는 report.md 가 있는 폴더를 기준으로 읽는다.
@@ -91,6 +93,30 @@ def shade(cell, hex_fill):
     tcpr.append(shd)
 
 
+MAX_FIG_H = 8.0     # cm. 쪽 높이 26.1cm의 31%. 한 쪽에 그림 둘과 본문 여러 줄이 함께 들어간다.
+MAX_FIG_W = 14.0    # cm. 본문 너비는 16.6cm지만 꽉 채우면 세로도 같이 커진다.
+
+
+def fit_width(img_path, want_cm):
+    """그림 너비를 정한다. 높이가 MAX_FIG_H를 넘으면 너비를 줄여 맞춘다.
+
+    너비만 지정하면 세로는 원본 비율대로 따라온다. 세로로 긴 그림을 본문
+    너비까지 키우면 쪽의 절반을 먹고, 남은 자리에 다음 그림이 들어가지 못해
+    통째로 다음 쪽으로 밀린다. 그렇게 생긴 빈 자리가 쪽수를 늘린다.
+    내용을 지우지 않고 쪽수를 줄이려면 여기서 막는 편이 확실하다.
+    """
+    w = min(want_cm, MAX_FIG_W)
+    try:
+        from PIL import Image
+        px_w, px_h = Image.open(img_path).size
+    except Exception:
+        return w
+    ratio = px_h / px_w
+    if w * ratio > MAX_FIG_H:
+        w = MAX_FIG_H / ratio
+    return round(w, 2)
+
+
 def line_width(text):
     """9pt 기준으로 한 줄의 폭(cm)을 근사한다."""
     total = 0.0
@@ -149,15 +175,21 @@ def add_table(doc, rows):
     widths = column_widths(rows)
     for j, w in enumerate(widths):
         table.columns[j].width = Cm(w)
+    # 행 하나가 쪽 경계에서 반으로 갈리는 것만 막는다. 표 전체를 묶으면
+    # 남은 자리에 못 들어간 표가 통째로 다음 쪽으로 밀려 그 쪽 아래가 빈다.
+    # 표 11개면 그렇게 버려지는 자리가 여러 쪽이 된다. 머리글만 첫 행에
+    # 붙여 두고, 쪽을 넘어가면 머리글을 다시 찍는다.
     for ri, row in enumerate(table.rows):
-        row._tr.get_or_add_trPr().append(OxmlElement("w:cantSplit"))
+        trPr = row._tr.get_or_add_trPr()
+        trPr.append(OxmlElement("w:cantSplit"))
+        if ri == 0:
+            trPr.append(OxmlElement("w:tblHeader"))   # 쪽을 넘으면 머리글을 되풀이한다
         for j, cell in enumerate(row.cells):
             cell.width = Cm(widths[j])
             for par in cell.paragraphs:
                 par.paragraph_format.space_after = Pt(1)
                 par.paragraph_format.line_spacing = 1.1
-                if ri < len(table.rows) - 1:
-                    par.paragraph_format.keep_with_next = True
+                par.paragraph_format.keep_with_next = (ri == 0)
     doc.add_paragraph().paragraph_format.space_after = Pt(2)
 
 
@@ -199,7 +231,11 @@ def convert(md_path, out_path):
         if not s:
             flush(); i += 1; continue
         if s == "<!-- pagebreak -->":
-            flush(); doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE); i += 1; continue
+            # 쪽 나눔은 넣지 않는다. 앞 쪽의 남은 자리가 통째로 버려지고,
+            # 앞 내용이 마침 쪽을 가득 채웠으면 백지 한 장이 끼어든다.
+            # 20쪽 안에 담아야 하는 글에 그만한 여유는 없다.
+            # 절 제목은 위 여백 14pt 와 keep_with_next 로 이미 구분된다.
+            flush(); i += 1; continue
         m = re.match(r"^(#{1,3})\s+(.*)$", s)
         if m:
             flush()
@@ -211,7 +247,8 @@ def convert(md_path, out_path):
         m = re.match(r"^!\[(.*?)\]\((.*?)\)(\{width=([\d.]+)\})?$", s)
         if m:
             flush()
-            width = float(m.group(4)) if m.group(4) else 15.0
+            width = float(m.group(4)) if m.group(4) else 13.0
+            width = fit_width(str(base / m.group(2)), width)
             doc.add_picture(str(base / m.group(2)), width=Cm(width))
             doc.paragraphs[-1].alignment = WD_ALIGN_PARAGRAPH.CENTER
             doc.paragraphs[-1].paragraph_format.keep_with_next = True
