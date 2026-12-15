@@ -39,6 +39,27 @@ description: BRAF V600E 타겟 피부 흑색종 virtual screening 보고서 작�
 | `Vina score 범위는 -11.82~-9.50` | `Vina score 범위는 -11.82~0.28, 평균 -8.49 (kcal/mol)` | 최댓값을 지어내지 않는다. 양수 1건은 결합에 불리한 포즈이며 이것도 밝힌다 |
 | `수소결합을 형성한다` | `수소결합 공여체 N개, 수용체 N개로 상호작용 가능성이 있다` | 포즈별 상호작용을 분석하지 않았다 |
 
+## 본문에 그대로 넣을 문장
+
+아래 칸의 글은 **완성된 본문 문장**이다. 그대로 옮겨 적는다. 바꿔 쓰지 말고,
+이 지침서의 다른 설명문을 대신 베껴 넣지 않는다.
+
+지침서의 설명문("~라고 쓴다", "~까지만 서술한다", "~를 밝힌다")이 본문에 섞여
+들어간 일이 네 번 있었다. 아래 문장들은 그 자리를 메우려고 미리 써 둔 것이다.
+
+| 들어갈 자리 | 그대로 쓸 문장 |
+|---|---|
+| 4절 첫 문단 | 본 연구에서는 GPU를 사용할 수 없는 CPU 기반 계산 환경을 고려하여 모델을 선정하였다. 각 모델의 예측 목적, 계산 비용 및 실행 환경을 종합적으로 고려하였으며, GNINA는 Docker 환경에서 실행하였다. |
+| 4절 회귀 모델 설명 | 두 회귀 모델은 제한된 CPU 계산 환경에서 실행할 수 있도록 선정하였다. Chemprop MPNN의 학습 및 실행 환경 구성에 필요한 계산 비용을 고려하여, pIC50 예측에는 Morgan fingerprint 기반 GradientBoosting 회귀 모델을 대안으로 사용하였다. 용해도 예측에는 CPU에서 실행 가능한 Solubility MLP를 사용하였다. |
+| 5.3절 축소 설명 | ChemBERTa 임베딩 기반 활성 예측 결과를 바탕으로 상위 1,000개 화합물을 선별하였다(그림 6). 이후 ADMET 평가와 combined_score를 이용하여 상위 300개로 축소하였다. |
+| 5.8절 DILI 비교표 아래 | REINVENT 생성물의 평균 DILI 예측값은 0.956으로, 시드 화합물의 0.974보다 소폭 낮았으나 여전히 높은 수준이었다. SELFIES 생성물의 평균 DILI 예측값인 0.494와 비교하면 상대적으로 높은 간독성 위험 예측값을 보였다. |
+| 5.8절 시드 유사성 해석 | 본 연구에서 REINVENT 생성물은 시드와 높은 구조적 유사성을 유지하였으며, 시드와 유사하게 높은 DILI 위험 예측값을 보였다. 이러한 결과는 시드의 구조적 특성이 생성물의 예측 물성 및 독성에 영향을 미쳤을 가능성을 시사한다. 두 생성 방식은 구조적 다양성, 합성 접근성 및 ADMET 예측에서 서로 다른 장단점을 나타냈다. |
+| 6.1절 CHEMBL290036 수소결합 | HBD는 0개, HBA는 6개로 수소결합 수용체를 통한 단백질과의 상호작용 가능성이 있다. 다만 포즈별 상호작용 분석을 수행하지 않았으므로 실제 수소결합 형성 여부는 확인되지 않았다. |
+| 6.1절 CHEMBL290036 유사도 | 기존 승인 BRAF 억제제 3종과의 Tanimoto 유사도는 0.094~0.122로 낮았으며, Bemis-Murcko 골격도 승인약 3종 중 어느 것과도 일치하지 않았다. |
+| 6.1절 CHEMBL290422 구조 | Fraction Csp3가 0.00으로 sp3 혼성 탄소가 없는 구조이며, 높은 불포화 특성을 보인다. |
+| 7절 여섯째 한계 | 이는 시드의 구조적 특성이 생성물의 ADMET 예측 결과에 영향을 미쳤을 가능성을 시사한다. 이번 비교는 시드 선정이 생성 분자의 구조적 다양성과 예측 특성에 영향을 미칠 수 있음을 시사한다. |
+| 7절 마지막 문단 | SELFIES 생성물은 시드와 낮은 구조적 유사성을 보였으며, REINVENT 생성물보다 낮은 DILI 위험 예측값을 나타냈으나 SA score는 상대적으로 높았다. 시드의 구조적 특성과 생성 방식이 생성물의 예측 특성에 영향을 미칠 가능성을 고려할 때, 연구 목적에 따라 구조적 다양성, 합성 접근성 및 ADMET 특성을 균형 있게 평가하는 생성 전략이 필요하다. |
+
 ## 같은 사실은 한 절에서만 쓴다
 
 4절(모델 선정)과 5절(실험 결과)이 같은 사실을 각각 서술해 22쪽이 됐다.
@@ -76,7 +97,25 @@ description: BRAF V600E 타겟 피부 흑색종 virtual screening 보고서 작�
 |---|---|---|
 | ChemBERTa 상위 1,000 | 활성 확률 순 정렬 | 임계값 없이 상위 1,000개 |
 | ADMET 상위 300 | `combined_score` 순 정렬 | `0.5 × 활성확률 + 0.5 × admet_score` 상위 300개 |
-| 최종 후보 10 | 개별 기준 모두 통과 | HIA_Hou ≥ 0.5, AMES ≤ 0.5, logS ≥ -4, 예측 pIC50 ≥ 6.0, CNNaffinity 상위, 기존 약물 Tanimoto < 0.7 |
+| 전 기준 통과 48 | 개별 기준 모두 통과 | 아래 다섯 기준을 동시에 만족 |
+| 최종 후보 10 | 48개를 CNNaffinity 내림차순 정렬 | 승인약 Tanimoto < 0.7 을 적용한 뒤 상위 10개 |
+
+최종 후보 선정은 `select_final.py` 에 있는 그대로 아래 순서다.
+
+| 순서 | 하는 일 | 기준 |
+|---|---|---|
+| 1 | 다섯 기준을 각각 판정 | ChemBERTa 활성확률 ≥ 0.8 / 예측 pIC50 ≥ 6.0 / 예측 logS ≥ -4 / CNNaffinity > 5.0 / HIA_Hou ≥ 0.5 이면서 AMES ≤ 0.5 |
+| 2 | 다섯 기준을 모두 통과한 분자만 남김 | 48개 (그림 18의 `ALL Pass`) |
+| 3 | 승인약 3종과의 최대 Tanimoto 로 거름 | < 0.7 |
+| 4 | CNNaffinity 내림차순 정렬 후 앞에서 10개 | 최종 후보 10개 |
+
+※ 기준별 통과 수는 그림 18에 있다. ChemBERTa ≥ 0.8 은 300, pIC50 ≥ 6.0 은 266,
+logS ≥ -4 는 90, CNNaffinity > 5.0 은 298, HIA·AMES 는 218, 다섯 개 모두 통과는 48이다.
+
+※ 후보물질 **서로 간의** 구조 다양성 기준은 적용하지 않았다. Tanimoto 필터는
+기존 승인약과의 유사도에만 쓴다. 후보끼리 겹치지 않게 골랐다고 쓰지 않는다.
+
+※ 4단계의 순위 기준은 CNNaffinity 하나뿐이다. combined_score 로 다시 정렬하지 않는다.
 
 ※ hERG를 단독 임계값으로 거른 단계는 없다. hERG는 admet_score를 이루는
 16개 속성 중 하나로만 들어가며, 그림과 표에 값으로 표시된다.
@@ -361,8 +400,8 @@ V600E가 명시된다.
 | RDKit | 규칙 기반 | SMILES | Ro5 위반 수, scaffold | 위반 ≤ 1 |
 | ChemBERTa | Transformer | SMILES → 임베딩 | 활성 확률 (0~1) | ≥ 0.8 |
 | Solubility MLP | 회귀 (MLP) | 6개 기술자 | 예측 logS | logS ≥ -4 |
-| pIC50 회귀 | GradientBoosting + Morgan FP (Chemprop MPNN 대체) | SMILES → 2048bit FP | 예측 pIC50 | pIC50 ≥ 6.0 |
-| GNINA | CNN 도킹 (Docker) | SMILES + PDB | CNN affinity, Vina | CNN > 5.0 |
+| pIC50 회귀 | GradientBoosting + Morgan FP (Chemprop MPNN 대신) | SMILES → 2048bit FP | 예측 pIC50 | pIC50 ≥ 6.0 |
+| GNINA | CNN 도킹 (Docker) | SMILES + PDB | CNNaffinity, Vina score | CNNaffinity > 5.0 |
 | DeepPurpose (MPNN_CNN_DAVIS) | 사전학습 DTA 모델 | SMILES + 단백질 서열 | 결합 친화도 | **미채택** — 실측과 무상관 |
 | ADMET-AI | Chemprop 앙상블 | SMILES | 16속성 확률 | HIA ≥ 0.5, AMES ≤ 0.5 |
 | SELFIES | 문법 기반 생성 (학습 불요) | 최종 후보 10개 시드 | 신규 분자 | MW 200~520, Ro5 위반 ≤ 1, PAINS 제거 |
@@ -379,7 +418,11 @@ HIA_Hou >= 0.5 & AMES <= 0.5 기준이다.
 |---|---|---|
 | 평가 분자 수 | 998 | 778 |
 | HIA·AMES 통과 수 | 827 | 286 |
-| 통과율 | 82.9% | 36.8% |
+| HIA·AMES 기준 통과율 | 82.9% | 36.8% |
+
+※ 이 비율은 HIA_Hou ≥ 0.5 와 AMES ≤ 0.5 **두 가지만** 동시에 만족한 비율이다.
+표와 본문 어디에서도 "ADMET 통과율"이나 "독성 안전성 통과율"로 줄여 쓰지 않는다.
+16개 ADMET 속성 전체를 통과한 비율이 아니다. 반드시 "HIA·AMES 기준 통과율"로 쓴다.
 
 ## 최종 선정 방식 (임의 통합 금지)
 각 모델의 판정 기준을 개별적으로 적용하여, 모든 기준을 통과한 화합물만 최종 후보로 선정한다.
@@ -446,11 +489,18 @@ REINVENT는 GPU 없이 CPU로 실행했고 1,127개 생성에 6.2분이 걸렸�
    표 뒤에 상위 3개의 구조 분석을 둔다 (과제 필수 요구사항).
    ※ 자료: structure_analysis.json. fig16_structure_comparison.png을 삽입한다.
    다음을 포함한다. 골격(상위 3개는 서로 다른 Murcko 골격), 주요 작용기,
-   수소결합 공여체·수용체 수, 승인약 3종과의 Tanimoto(모두 0.15 미만), 용해도 차이의 원인.
+   수소결합 공여체·수용체 수, 승인약 3종과의 Tanimoto, 용해도 차이의 원인.
+   ※ 승인약 Tanimoto는 structure_analysis.json 의 값을 그대로 쓴다. 범위를
+   어림하지 않는다. CHEMBL290036은 0.094~0.122, CHEMBL290422는 0.102~0.131,
+   CHEMBL280720은 0.094~0.146 이다.
+   ※ 세 후보 모두 shares_scaffold_with_approved 가 비어 있다. 승인약과 Murcko
+   골격을 공유하지 않는다는 서술은 이 값으로 뒷받침되므로 그대로 써도 된다.
+   ※ CHEMBL290422는 fraction_csp3 가 0.00이지만 고리 4개 중 방향족은 2개다.
+   "완전 방향족"이나 "평면 분자"라고 쓰지 않는다. 3D 구조를 분석하지 않았다.
    ※ CHEMBL280720은 조각이 2개인 이온성 염이다. 이 염 형태가 예측 logS -1.903이
    다른 둘(-3.97)보다 높게 나온 데 영향을 미쳤을 가능성이 있다고 쓴다.
    '직접적 원인'처럼 단정하지 말고, 염 형태라는 사실 자체는 반드시 밝힌다.
-   ※ 수소결합은 '형성한다'가 아니라 '가능성이 있다'까지만 쓴다.
+   ※ 수소결합 서술은 「본문에 그대로 넣을 문장」 절의 CHEMBL290036 칸을 쓴다.
    ※ 고리 이름은 structure_analysis.json의 ring_systems에 있는 것만 쓴다.
    SMILES를 보고 고리 이름을 추측하지 않는다. 실제로 "아제티딘-이미다졸",
    "테트라졸-페닐", "페닐-트리아졸"처럼 분자에 없는 고리명을 써낸 적이 있다.
@@ -512,22 +562,36 @@ REINVENT는 GPU 없이 CPU로 실행했고 1,127개 생성에 6.2분이 걸렸�
 19장에서 다시 빼지 않는다. 삽입한 그림이 19장이 아니면 어느 것이 빠졌는지 찾아
 넣는다. 한 칸에 파일이 두 개 적힌 줄은 두 장을 모두 넣는다는 뜻이다.
 
-| 절 | 파일 | width |
-|---|---|---|
-| 3 | fig10_pipeline_funnel.png | 14 |
-| 4 | fig_deeppurpose_failure.png | 16.6 |
-| 5.1 | fig01_preprocessing.png, fig01b_scaffold_selection.png | 14 |
-| 5.2 | fig02_chemberta_training.png | 14 |
-| 5.3 | fig03_screening_results.png | 14 |
-| 5.4 | fig04_admet_heatmap.png, fig06_admet_distributions.png | 16.6, 14 |
-| 5.5 | fig_solubility.png, fig_activity_regression.png | 13 |
-| 5.6 | fig07_docking_results.png | 14 |
-| 5.7 | fig11_generated_molecules.png, fig12_novel_generated.png | 14, 13 |
-| 5.8 | fig13_reinvent_vs_selfies.png | 16.6 |
-| 5.9 | fig14_generative_metrics.png | 16.6 |
-| 5.10 | fig15_reinvent_docking.png | 16.6 |
-| 6 | fig08_candidate_structures.png, fig09_scatter_analysis.png | 16.6, 14 |
-| 6 | fig16_structure_comparison.png | 16.6 |
+**캡션은 아래 표의 글을 그대로 쓴다.** 파일을 열어 보지 않고 절 제목에서 캡션을
+지어내면 그림과 어긋난다. 실제로 산점도에 "구조 비교", 학습 결과 그림에 "상위
+1,000개 분포"라고 붙인 적이 있다.
+
+| 번호 | 절 | 파일 | 캡션 (그대로 쓴다) |
+|---|---|---|---|
+| 1 | 3 | fig10_pipeline_funnel.png | 파이프라인 순차 축소 funnel |
+| 2 | 4 | fig_deeppurpose_failure.png | DeepPurpose 실패 분석 — 실측 pChEMBL 대비 예측값 |
+| 3 | 5.1 | fig01_preprocessing.png | 스크리닝 라이브러리 전처리 결과 — 분자량, logP, HBD, HBA, TPSA 분포 |
+| 4 | 5.1 | fig01b_scaffold_selection.png | Bemis-Murcko 골격별 대표 선별 결과 |
+| 5 | 5.2 | fig02_chemberta_training.png | ChemBERTa 임베딩 기반 RandomForest 활성 분류 모델의 성능 평가 — t-SNE, 5-fold 교차검증 ROC-AUC, 분류 확률 분포, 실측 활성 대비 예측 |
+| 6 | 5.3 | fig03_screening_results.png | Virtual Screening 결과 — 라이브러리 47,049개의 활성 예측 확률 분포, 상위 1,000개의 물성, 기존 BRAF 억제제와의 구조 유사도 |
+| 7 | 5.4 | fig04_admet_heatmap.png | ADMET 평가 상위 20개 화합물의 속성별 히트맵 (combined_score 상위 300개 중 앞에서 20개) |
+| 8 | 5.4 | fig06_admet_distributions.png | ChemBERTa 활성 예측 상위 1,000개의 ADMET 속성 분포 — HIA, 경구 생체이용률, Caco-2 투과도, hERG, AMES, DILI |
+| 9 | 5.5 | fig_solubility.png | 예측 용해도(logS) 분포 — logS ≥ -4 기준 통과 |
+| 10 | 5.5 | fig_activity_regression.png | pIC50 회귀 예측 분포 — pIC50 ≥ 6.0 기준 통과 |
+| 11 | 5.6 | fig07_docking_results.png | GNINA 도킹 결과 — CNNaffinity 및 Vina score 분포 |
+| 12 | 5.7 | fig11_generated_molecules.png | SELFIES 생성 분자의 화학 공간과 시드 대비 구조 유사도 — MW·logP 분포, Tanimoto 분포, 신규성 범주 |
+| 13 | 5.7 | fig12_novel_generated.png | SELFIES 대표 생성 분자의 2D 구조, 시드 대비 유사도 및 분자량 |
+| 14 | 5.8 | fig13_reinvent_vs_selfies.png | REINVENT와 SELFIES 생성 분자 비교 |
+| 15 | 5.9 | fig14_generative_metrics.png | 생성 모델 표준 지표 비교 |
+| 16 | 5.10 | fig15_reinvent_docking.png | REINVENT 생성물 재도킹 결과 비교 |
+| 17 | 6 | fig08_candidate_structures.png | 최종 후보 10개의 분자 구조 |
+| 18 | 6 | fig09_scatter_analysis.png | 최종 후보물질의 모델별 예측 결과 및 선정 기준별 통과 수 |
+| 19 | 6 | fig16_structure_comparison.png | 상위 3개 후보물질과 기존 FDA 승인 BRAF 억제제의 분자 구조 비교 |
+
+width는 전부 13으로 쓴다. 변환기가 너비 14cm·높이 8cm 안으로 줄인다.
+
+※ 6절 본문에서 그림 17·18·19를 가리킬 때는 위 캡션대로 구분한다. 셋을 뭉뚱그려
+"구조 비교"라고 쓰면 그림 18(산점도와 막대그래프)과 맞지 않는다.
 
 figures 폴더의 19장이 보고서에 쓰는 전부다. 폴더에 있는 파일 수를 세어
 삽입 수로 보고하지 말고, 위 표에 배정된 그림만 넣는다. fig05_admet_radar.png는 보고서에 넣지 않는다. fig04 히트맵과 같은 ADMET 데이터를
@@ -627,14 +691,19 @@ rm -f report/final.docx
 
 **2단계.** 변환한다. 이 명령을 실제로 실행한다.
 
-변환 스크립트는 세 가지를 거부한다. 거부당하면 docx가 만들어지지 않으므로
+변환 스크립트는 다섯 가지를 거부한다. 거부당하면 docx가 만들어지지 않으므로
 "저장 완료"라고 보고할 수 없다.
 
 | 거부 사유 | 고치는 법 |
 |---|---|
+| experiment/ 아래 데이터가 바뀜 | `git checkout -- experiment/` 로 되돌린다. 데이터는 고치지 않는다 |
 | 작성 지시문이 본문에 남음 | 그 문장을 지운다 |
 | 자료 파일명이 본문에 노출 | 수치만 남기고 파일명을 뺀다 |
+| 같은 말을 두 번 씀 (30자 이상 겹침) | 한 곳만 남기거나, 뒤쪽은 앞 절을 가리키고 새 내용만 쓴다. **사실을 지우라는 뜻이 아니다** |
 | 24쪽 초과 | 겹친 절을 합친다. 결과·근거·한계는 지우지 않는다. 20~24쪽은 알림만 뜨고 저장된다 |
+
+중복 검사는 본문 문장만 본다. 표·그림 캡션·제목·URL·참고문헌은 보지 않는다.
+한 문단 안에서 같은 문장을 두 번 쓴 적도 있으니, 문단을 다 쓴 뒤 한 번 읽어 본다.
 
 변환 스크립트는 본문에 지시문이 남아 있으면 **변환을 거부하고 줄 번호를 알려 준다.**
 거부당하면 그 줄을 지우고 다시 실행한다. `--skip-lint`로 넘기지 않는다.

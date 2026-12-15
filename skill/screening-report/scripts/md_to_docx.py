@@ -301,6 +301,15 @@ INSTRUCTION_PATTERNS = [
     # 아래는 "~한다"로 끝나 눈에 덜 띄지만 모두 작성 지시다.
     "함께 보고한다", "반드시 싣는다", "빼지 않는다", "줄이지 않는다",
     "유리한 지표만",
+    # 아래는 지침서의 설명문이 그대로 본문에 실렸던 문장들이다. 모두 "~한다"로
+    # 끝나 지시문처럼 보이지 않아 앞의 검사를 빠져나갔다.
+    "서술한다", "밝힌다", "수준으로만", "쓸 수 있고", "고 쓴다",
+    "까지만 쓴다", "보태지 않는다", "어림하지",
+    # 이것은 지시문이 아니라 틀린 이름이다. HIA_Hou 와 AMES 둘만 본 비율이라
+    # ADMET 16속성을 모두 통과한 비율처럼 읽히면 과장이 된다.
+    "ADMET 통과율",
+    # CNNscore 와 CNNaffinity 는 다른 지표다. 줄여 쓰면 어느 쪽인지 알 수 없다.
+    "CNN > 5.0", "CNN >5.0", "CNN>5.0",
     "※",
 ]
 
@@ -310,6 +319,56 @@ INSTRUCTION_PATTERNS = [
 # \b를 쓰면 안 된다. "....json의"처럼 한글이 바로 뒤에 오면 양쪽 모두
 # 단어 문자라 경계가 성립하지 않아 매치되지 않는다.
 DATA_FILE_RE = re.compile(r"[A-Za-z0-9_]+\.(?:json|csv|smi|npy|pkl|sdf)(?![A-Za-z0-9])")
+
+
+DUP_MIN = 30   # 자. 이보다 길게 겹치면 같은 말을 두 번 쓴 것으로 본다.
+
+
+def lint_duplicates(md_path):
+    """본문에서 같은 말을 되풀이한 문장 쌍을 찾는다.
+
+    절을 나눠 쓰다 보면 같은 사실을 두 절에서 거의 같은 문장으로 쓰게 된다.
+    쪽수만 늘고 읽는 사람은 같은 내용을 두 번 읽는다. 표와 그림 캡션, 제목,
+    URL, 참고문헌은 되풀이가 자연스러우므로 보지 않는다.
+
+    겹친다고 해서 사실을 지우라는 뜻은 아니다. 한쪽을 지우거나, 뒤에 나오는
+    쪽은 앞을 가리키며 새로 더할 내용만 쓰면 된다.
+    """
+    from difflib import SequenceMatcher
+
+    sents, in_refs = [], False
+    with open(md_path, encoding="utf-8") as fh:
+        for i, line in enumerate(fh, 1):
+            t = line.strip()
+            if t.startswith("#") and "참고문헌" in t:
+                in_refs = True
+            elif t.startswith("# "):
+                in_refs = False
+            if in_refs or not t or "http" in t:
+                continue
+            if t.startswith(("|", "!", ">", "#")):
+                continue
+            for piece in re.split(r"(?<=다[.])\s*", t):
+                piece = piece.strip()
+                if len(piece) >= 25:
+                    sents.append((i, piece))
+
+    strip = lambda t: re.sub(r"[\s\u00b7,.()\"'\u2014-]", "", t)
+    hits, seen = [], set()
+    for a in range(len(sents)):
+        for b in range(a + 1, len(sents)):
+            x, y = strip(sents[a][1]), strip(sents[b][1])
+            m = SequenceMatcher(None, x, y, autojunk=False).find_longest_match(
+                0, len(x), 0, len(y))
+            if m.size < DUP_MIN:
+                continue
+            key = x[m.a:m.a + m.size]
+            if key in seen:
+                continue
+            seen.add(key)
+            hits.append((sents[a][0], sents[b][0], m.size,
+                         sents[a][1][:90], sents[b][1][:90]))
+    return hits
 
 
 def lint_instructions(md_path):
@@ -434,6 +493,20 @@ if __name__ == "__main__":
         print("  파일명   - 수치만 본문에 남기고 파일명은 뺀다.")
         print("             예: 'metrics.csv에서 인용한 0.913' -> '0.913'")
         print("             근거 URL 표와 참고문헌 절은 검사하지 않는다.")
+        sys.exit(1)
+
+    dups = lint_duplicates(sys.argv[1])
+    if dups and "--skip-lint" not in sys.argv:
+        print("변환을 중단했습니다. 같은 말을 두 번 쓴 곳이 있습니다.\n")
+        for la, lb, size, ta, tb in dups:
+            print(f"  {sys.argv[1]}:{la} 와 :{lb}  ({size}자 겹침)")
+            print(f"    {la}: {ta}")
+            print(f"    {lb}: {tb}\n")
+        print(f"{len(dups)}쌍입니다.")
+        print("  사실을 지우라는 뜻이 아닙니다. 둘 중 한 곳만 남기거나,")
+        print("  뒤에 오는 쪽은 앞 절을 가리키고 새로 더할 내용만 쓰십시오.")
+        print("  예: '앞서 본 대로 3OG7은 표면 잔기가 치환돼 있다. 이 과제에서는")
+        print("       그 영향을 평가하지 않았다.'")
         sys.exit(1)
 
     convert(sys.argv[1], sys.argv[2])
